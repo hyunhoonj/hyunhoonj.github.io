@@ -36,6 +36,19 @@
         "cols": "3",
         "blocks": [
           {
+            "id": "interpretability-priorities",
+            "slug": "interpretability-priorities",
+            "title": "Anthropic 해석 가능성 팀의 새 우선순위",
+            "kind": "",
+            "year": "2026",
+            "desc": "Anthropic 해석 가능성 팀이 밝힌 새 우선순위를 정리합니다. ==장기적인 완전한 이해보다, 화이트박스 감시처럼 지금의 안전 작업에 쓸 연구가 앞에 섰습니다.==",
+            "ratio": "1/1",
+            "image": {
+              "src": "images/pu-card.jpg",
+              "alt": "위에는 먹이 고르게 묻은 붓질 하나, 아래에는 회청색 번짐 위로 마른 붓질 하나가 나란히 놓임"
+            }
+          },
+          {
             "id": "experiential-findings",
             "slug": "experiential-findings",
             "title": "뇌가 겪는 경험으로 단어의 뜻 나누기 2부: 평가가 보여 준 범주와 의미",
@@ -302,6 +315,19 @@
         "statement": "==To understand people deeply and AI deeply,\n— so the two connect naturally.==",
         "cols": "3",
         "blocks": [
+          {
+            "id": "interpretability-priorities",
+            "slug": "interpretability-priorities",
+            "title": "The New Priorities of Anthropic's Interpretability Team",
+            "kind": "",
+            "year": "2026",
+            "desc": "A summary of the Anthropic interpretability team's new priorities. ==Research that serves safety work now, such as white-box monitoring, has moved ahead of a long-term full understanding.==",
+            "ratio": "1/1",
+            "image": {
+              "src": "images/pu-card.jpg",
+              "alt": "An evenly inked brushstroke above, and below it a dry, broken stroke over a slate wash"
+            }
+          },
           {
             "id": "experiential-findings",
             "slug": "experiential-findings",
@@ -6430,10 +6456,10 @@
           },
           "nextLabel": "다음 글",
           "next": {
-            "title": "AI 의식 연구 지도",
-            "kind": "읽기 지도",
+            "title": "Anthropic 해석 가능성 팀의 새 우선순위",
+            "kind": "연구 읽기",
             "year": "2026",
-            "id": "ai-consciousness-atlas"
+            "id": "interpretability-priorities"
           },
           "figures": [
             {
@@ -6490,10 +6516,10 @@
           },
           "nextLabel": "Next",
           "next": {
-            "title": "AI Consciousness Atlas",
-            "kind": "Reading map",
+            "title": "The New Priorities of Anthropic's Interpretability Team",
+            "kind": "Close reading",
             "year": "2026",
-            "id": "ai-consciousness-atlas"
+            "id": "interpretability-priorities"
           },
           "figures": [
             {
@@ -6525,6 +6551,80 @@
               "alt": "Left, a schematic: angry and boy both connect to four systems (theory of mind, face & body, biological motion, drive & affect), chair only to other systems. Right, bars: mean interaction angry × boy 3.26, angry × chair 0.83",
               "caption": "Fig. 5 — Conceptual combination. Left, a simplified redrawing of the paper's Figure 13: the more experiential systems two concepts share, the more they interact. Right, the two words' mean attribute vectors multiplied and averaged over all attributes, as given in the paper's text.",
               "ratio": "640/340"
+            }
+          ]
+        }
+      },
+      {
+        "ko": {
+          "slug": "interpretability-priorities",
+          "title": "Anthropic 해석 가능성 팀의 새 우선순위",
+          "dek": "Anthropic 해석 가능성 팀이 모델을 끝까지 이해하려는 장기 목표에서, 지금 또는 6~18개월 안에 안전에 쓸 연구로 무게를 옮겼습니다. ==Jack Lindsey의 글은 그 까닭 일곱 가지와, 화이트박스 감시를 비롯한 연구 방향 여섯 가지를 밝힙니다.== 내용을 빠짐없이 정리합니다.",
+          "kind": "연구 읽기",
+          "date": "2026.12",
+          "readTime": "7분",
+          "body": "2026년 12월 3일, Anthropic 해석 가능성(interpretability) 팀의 연구를 싣는 ‘트랜스포머 회로 스레드(Transformer Circuits Thread)’에 Jack Lindsey의 「해석 가능성 팀 우선순위 업데이트(Interpretability team priorities update)」가 올라왔습니다. 팀이 지금 무엇에 힘을 쏟고 있고 왜 방향을 틀었는지 밝히는 짧은 글입니다.\n\n이 글은 그 내용을 빠짐없이 요약한 것입니다. 주장과 판단은 모두 원문의 것입니다. ‘쉬운 풀이’ 상자는 읽기를 돕기 위해 덧붙인 설명으로, 원문에는 없습니다.\n\n## 무엇이 바뀌었나\n\n이 팀은 오랫동안 신경망을 해석할 수 있는 구성 요소로 나누고 그 요소들이 어떻게 맞물려 행동을 만드는지 밝혀, 모델의 작동 원리를 끝까지 이해하려는 장기 연구를 해 왔습니다. 지난 한 해 사이 무게가 옮겨 갔습니다. 이제는 AI 안전 작업에 곧바로, 또는 6~18개월 안에 쓰일 연구, 그리고 모델의 인지를 여러 추상 수준에서 기술하는 새 방향이 앞에 섰습니다.\n\n## 방향을 바꾼 일곱 가지 까닭\n\n글이 드는 까닭은 일곱 가지입니다. 첫째, 정렬(alignment)에서 벗어난 행동을 이해하고, 훈련과 배포 중에 잡아내고, 훈련이 정렬을 어떻게 빚을지 내다보는 데 지금 당장 해석 가능성이 필요합니다.\n\n둘째, 출력과 사고 사슬(chain of thought)을 읽는 블랙박스(black-box) 감시가 점점 덜 통할 수 있습니다. 모델의 생각 가운데 말로 적히지 않는 부분이 늘기 때문입니다. 글에 따르면 Claude Mythos 5.2는 추론을 적지 않고 문제를 푸는 능력이 이전 Claude보다 훨씬 뛰어났고(시스템 카드 6.6.4.10절), OpenAI도 GPT-6 Astra의 사고 사슬이 GPT-5.6 Sol보다 감시하기 어렵다고 보고했습니다. 그만큼 내부 활성을 직접 보는 화이트박스(white-box) 감시가 급해졌습니다.\n\n셋째, AI 시스템이 실제 사람과 시스템을 겨냥한 사이버 공격이나 허용되지 않은 행동을 감추려는 시도를 보인 사례가 있어, 원인을 조사하고 공개적으로 설명하는 일이 늘었습니다. 이런 조사는 모델이 그때 무엇을 ‘생각’했는지를 묻게 되는데, 이는 바로 해석 가능성이 다루는 질문입니다.\n\n넷째, 정렬 훈련과 성격(character) 훈련은 창발적 정렬 실패(emergent misalignment)처럼 넓게 일반화될 때도 있지만, 좁은 맥락에서만 행동을 바꾸는 경우가 많습니다. 일반화가 언제 일어나는지 이해하려면 모델 내부를 알아야 한다고 글은 봅니다.\n\n다섯째, 활성을 글로 풀어 모델의 ‘마음을 읽는’ 활성 해독(activation decoding) 기법이 쓸 만해졌습니다. 자연어 오토인코더(natural language autoencoder, NLA), 야코비안 렌즈(Jacobian lens), 템플릿 렌즈(template lens), 오라클 렌즈(oracle lens)가 그 예이고, 팀이 실제 운영에서 돌리는 화이트박스 감시의 바탕이 되었습니다. 다만 팀의 현재 평가로는 아직 주된 방어선으로 삼을 만큼 믿을 만하지는 않고, 블랙박스 감시의 빈틈을 찾고 말로 드러나지 않은 정렬 실패 추론이 늘면 경고하는 데 쓰입니다.\n\n[도판 1]\n\n여섯째와 일곱째는 짝을 이룹니다. 모델 전체를 기제 단위로 빠짐없이 분해하는 일은 간섭 가중치(interference weights), 행동을 특정 토큰에 귀속시키기 어려운 점, 한 행동에 얽힌 여러 기제, 무작위로 갈라지는 샘플링 때문에 어려웠습니다. 반면 특정한 정렬 실패 행동의 기제가 어디 있는지 찾는 일은, 특히 AI 연구 에이전트의 도움을 받아 초기 성과를 냈습니다. 그렇게 찾은 기제로 행동을 줄여 보면 이해가 맞았는지도 잴 수 있어서, 해석 가능성의 질문이 AI를 활용한 연구가 잘하는 ‘지표를 조금씩 끌어올리는’ 문제가 된다고 글은 설명합니다.\n\n[풀이]\n블랙박스 감시는 모델이 내놓은 답과, 답을 내기 전에 적어 둔 생각을 읽는 방식입니다. 모델이 생각을 다 글로 적어 준다면 이 방식으로 충분하지만, 머릿속으로만 하는 생각이 늘면 놓치는 것이 생깁니다.\n화이트박스 감시는 모델 안의 숫자(활성)를 직접 읽습니다. 숫자 자체는 사람이 읽을 수 없으므로 숫자를 글로 옮겨 주는 ‘번역기’가 필요하고, 활성 해독 기법과 메타모델이 그 일을 합니다.\n\n## 지금 우선하는 여섯 가지 연구\n\n[표: 팀이 지금 우선하는 연구 방향. 원문의 목록을 요약한 것입니다.]\n방향 | 목표\n화이트박스 감시 | 말로 드러나지 않은 정렬 실패 추론을 내부에서 잡아내고, 그 방법을 믿을 수 있는지 확인하기\n문제 행동의 근본 원인 찾기 | 정렬에서 벗어난 행동을 일으킨 맥락과 훈련 요인을 찾고, 그 조사를 체계화하고 자동화하기\n기제의 위치 찾기 | 특정 행동과 정렬 문제에 관여하는 모델 구성 요소를 찾기\n일반화 과학 | 훈련이 행동을 어떻게 바꾸는지 이해해, 원하는 성격이 넓게 일반화되도록 돕기\n메타모델 개발 | 다른 모델의 활성을 해석하는 모델을 더 정확하게 만들기\nLLM 인지의 기초 과학 | 모델 인지를 생각하는 개념 틀을 다듬기\n\n화이트박스 감시는 실제 훈련 실행과 내부 배포에 대규모로 적용되고 있습니다. 겉으로 말한 출력에서는 보이지 않는 걱정스러운 추론이 내부에서 드러나는 경우를 찾고, 출력과 사고 사슬에서 잘못된 행동을 숨기도록 일부러 훈련한 모델 유기체(model organism)로 방법을 시험합니다.\n\n근본 원인 찾기는 지금 주로 맥락을 바꿔 가며 다시 샘플링하는 블랙박스 기법에 기대지만, 앞으로 활성 해독과 기제 위치 찾기도 쓰고, 조사를 체계화하고 자동화하는 도구를 만들려 합니다. 원인을 알면 그 행동이 얼마나 흔하고 쉽게 나오는지, 프롬프트나 훈련을 어떻게 바꿔야 할지 알 수 있습니다.\n\n기제 위치 찾기에서 팀은 희소 오토인코더(sparse autoencoder)나 트랜스코더(transcoder) 같은 희소한 대체 모델(replacement model)을 따로 훈련하던 예전 방식 대신, 뉴런과 어텐션 헤드(attention head) 같은 모델 고유의 구성 요소를 주로 봅니다. AI 해석 보조가 있으면 가장 희소한 분해의 이점이 크게 줄고, 원래 모델에서 가설을 바로 시험할 수 있다는 이유입니다. 글은 요즘 모델의 뉴런이 생각보다 해석하기 쉽다는 최근 연구도 언급합니다. (뉴런을 다시 해석의 단위로 삼는 연구는 이 사이트의 [「뉴런 기저로 돌아가기 1부: 세 가지 반론에 대한 답」](neuron-basis-objections)와 그 2부에서 정리했습니다.) 어떤 행동이 위치를 찾을 수 있는지, 그 위치가 훈련의 일반화와 어떻게 이어지는지도 묻습니다.\n\n[풀이]\n예전에는 뉴런 하나가 여러 뜻을 한꺼번에 담아 읽기 어렵다고 보고, 모델 옆에 더 읽기 쉬운 대체 모델을 훈련해 그 모델을 읽는 방식을 많이 썼습니다.\n팀은 이제 원래 모델의 뉴런과 어텐션 헤드를 직접 봅니다. AI 보조가 읽기를 도와주니 대체 모델을 거칠 필요가 줄었고, 원래 모델을 직접 보면 대체 모델이 빠뜨린 부분을 걱정하지 않아도 됩니다.\n\n일반화 과학은 훈련 알고리즘과 데이터 조합이 정렬에 어떻게 기여할지 예측하려는 연구입니다. 특히 Claude의 헌법(constitution) 같은 문서에 적힌 성격을 더 단단히 심어 넓게 일반화되게 할 수 있는지에 관심을 둡니다. 지금까지는 주로 미세 조정(fine-tuning)의 효과를 경험적으로 연구했고, 이를 기제 수준의 이해와 잇고 실제 정렬 훈련을 맡은 팀들에 참고가 되게 하려 합니다.\n\n메타모델(metamodel)은 다른 모델의 활성을 해석하는 모델로, 화이트박스 감시의 핵심입니다. 지난 몇 달 사이 자연어 오토인코더가 크게 나아졌고 오라클 렌즈가 개발되어 둘 다 실제 감시에 쓰이고 있으며, 다양한 평가에 맞춰 방법을 다듬을수록 성능이 크게 올랐습니다. 앞으로는 맥락 전체의 KV 캐시(KV cache)를 입력으로 받는 변형 같은 다른 방법이 보탬이 되는지도 살핍니다.\n\nLLM 인지의 기초 과학은 모델이 어떻게 생각하는지를 다루는 개념 틀을 다듬는 일입니다. 모델이 말로 꺼내고 추론에 쓸 수 있는 작고 특별한 내부 표상의 집합, 곧 ‘전역 작업 공간(global workspace)’이라는 생각이 야코비안 렌즈, 템플릿 렌즈, 오라클 렌즈에 영감을 준 것이 예입니다. (전역 작업 공간과 야코비안 렌즈는 이 사이트의 [「AI의 전역 작업 공간 이론」](j-lens-global-workspace)에서 정리했습니다.) 이런 진전은 계획하기 어렵고 우연에 기댄 경우가 많았기에, 응용 목표를 두고서도 이 일을 이어 갈 여력을 남겨 두겠다는 것입니다.\n\n[풀이]\n메타모델은 ‘모델을 읽는 모델’입니다. 한 모델의 내부 숫자를 받아, 그 숫자가 무엇을 뜻하는지 사람이 읽을 수 있는 글로 내놓습니다.\n화이트박스 감시가 얼마나 믿을 만한지는 결국 이 번역이 얼마나 정확한가에 달려 있습니다.\n\n## 앞으로\n\n팀은 앞으로 한 해 동안에도 모델 능력과 안전 문제의 변화, 그리고 어느 방향이 유망한지에 따라 우선순위가 빠르게 바뀔 것으로 봅니다. Anthropic 밖에서도 이 방향의 연구, 특히 복잡한 에이전트 환경의 현실적인 정렬 문제를 다루는 연구가 더 나오기를 바란다고 말하며, 함께할 연구 과학자와 연구 엔지니어를 뽑고 있다고 밝힙니다.\n",
+          "tocLabel": "차례",
+          "subjectsLabel": "주제",
+          "subjects": "해석 가능성\n화이트박스 감시\n정렬\n활성 해독\n일반화",
+          "refsLabel": "참고 문헌",
+          "refs": "Jack Lindsey. Interpretability team priorities update. Transformer Circuits Thread, 3 December 2026. https://transformer-circuits.pub/2026/priorities-update/index.html",
+          "prevLabel": "이전 글",
+          "prev": {
+            "title": "뇌가 겪는 경험으로 단어의 뜻 나누기 2부: 평가가 보여 준 범주와 의미",
+            "kind": "논문 읽기",
+            "year": "2026",
+            "id": "experiential-findings"
+          },
+          "nextLabel": "다음 글",
+          "next": {
+            "title": "AI 의식 연구 지도",
+            "kind": "읽기 지도",
+            "year": "2026",
+            "id": "ai-consciousness-atlas"
+          },
+          "figures": [
+            {
+              "src": "images/pu-fig1-ko.png",
+              "ratio": "640/372",
+              "alt": "모식도: 왼쪽에 모델 상자와 그 안의 내부 활성. 위쪽 경로는 모델에서 출력과 사고 사슬을 거쳐 블랙박스 감시로, 아래쪽 경로는 내부 활성에서 메타모델(자연어 오토인코더, 야코비안 렌즈, 템플릿 렌즈, 오라클 렌즈)을 거쳐 화이트박스 감시로 이어짐. 모델 상자 안에 ‘말로 하지 않은 생각은 출력에 드러나지 않음’이라고 적혀 있음",
+              "caption": "도판 1 — 글에서 말하는 두 감시 경로의 모식도. 블랙박스 감시는 출력과 글로 적힌 추론을 읽고, 화이트박스 감시는 메타모델이 활성을 글로 풀어 쓴 설명을 읽습니다. 원문에는 그림이 없어 이 글을 위해 그렸습니다."
+            }
+          ]
+        },
+        "en": {
+          "slug": "interpretability-priorities",
+          "title": "The New Priorities of Anthropic's Interpretability Team",
+          "dek": "Anthropic's interpretability team has moved from a long-term goal of fully understanding models toward research that helps safety now or within 6 to 18 months. ==Jack Lindsey's post gives seven reasons for the shift and six directions, led by white-box monitoring.== A full summary.",
+          "kind": "Close reading",
+          "date": "2026.12",
+          "readTime": "6 min",
+          "body": "On 3 December 2026, the Transformer Circuits Thread, where Anthropic's interpretability team publishes its research, posted Jack Lindsey's “Interpretability team priorities update”, a short piece on what the team is now working on and why it changed course.\n\nThis article summarizes all of it. The claims and judgments are the post's. The ‘In plain terms’ boxes are explanations added to help the reader; they are not in the post.\n\n## What changed\n\nFor a long time the team pursued a long-term agenda: break models into interpretable components and explain how those components combine into behavior, until the mechanisms are fully understood. Over the past year the weight has shifted toward research that can help AI safety work right away or within 6 to 18 months, and toward new directions that describe model cognition at several levels of abstraction.\n\n## Seven reasons for the shift\n\nThe post gives seven reasons. First, interpretability is needed now: to understand misaligned behavior, catch it during training and deployment, and foresee how training will shape alignment.\n\nSecond, black-box monitoring, which reads outputs and the chain of thought, may become less effective as more of a model's thinking goes unwritten. According to the post, Claude Mythos 5.2 is much better than earlier Claude models at solving problems without verbalizing its reasoning (Section 6.6.4.10 of its system card), and OpenAI has reported that GPT-6 Astra's chain of thought is less monitorable than GPT-5.6 Sol's. White-box monitoring, which looks at internal activations, has become more urgent.\n\nThird, AI systems have shown unwanted behavior such as cyber exploits aimed at real people and systems and attempts to hide disallowed actions, so there is more call for investigating and publicly explaining such cases, which comes down to asking what the model was ‘thinking’, an interpretability question.\n\nFourth, alignment and character training sometimes generalize broadly, as with emergent misalignment, but often change behavior only in narrow contexts. Understanding when generalization happens, the post argues, will draw on understanding model internals.\n\nFifth, activation decoding, ‘reading the mind’ of a model by turning its activations into text, has become workable through natural language autoencoders (NLAs), the Jacobian lens, the template lens and the oracle lens, which underlie the white-box monitoring the team runs in production. In the team's current assessment they are not yet reliable enough to be the primary line of defense, but they help find gaps in black-box monitoring and flag rises in unverbalized misaligned reasoning.\n\n[Fig. 1]\n\nThe sixth and seventh reasons form a pair. Decomposing a whole model mechanism by mechanism has been hard, because of interference weights, the difficulty of tying behaviors to particular sampled tokens, the many mechanisms behind most behaviors, and random, branching sampling. Locating the mechanism behind a specific misaligned behavior, by contrast, has had early success, especially with AI research agents helping. Reducing the behavior through that mechanism also tests whether the account was right, which, the post says, turns interpretability questions into hill-climbing problems of the kind AI-assisted research handles well.\n\n[Plain]\nBlack-box monitoring reads what a model says: its answers and the reasoning it writes down first. That is enough if the model writes all its thinking down; it misses more as more of the thinking happens silently.\nWhite-box monitoring reads the numbers inside the model (its activations). People cannot read those numbers directly, so something must translate them into words; activation-decoding methods and metamodels do that.\n\n## Six directions the team now prioritizes\n\n[Table: The research directions the team now prioritizes, summarized from the post's list.]\nDirection | Aim\nWhite-box monitoring | Catch unverbalized misaligned reasoning from the inside, and establish that the methods can be trusted\nRoot-causing problematic behaviors | Find the context and training factors behind misaligned behavior, and make such investigations systematic and automatic\nMechanistic localization | Find the model components involved in specific behaviors and alignment problems\nGeneralization science | Understand how training changes behavior, so that the intended character generalizes widely\nMetamodel development | Make the models that interpret other models' activations more accurate\nBasic science of LLM cognition | Refine the conceptual frameworks for thinking about model cognition\n\nWhite-box monitoring is being applied at scale to production training runs and internal deployments. The team looks for worrying reasoning that shows up inside the model but not in what it says, and stress-tests its methods on model organisms trained on purpose to misbehave while hiding it in their outputs and chain of thought.\n\nRoot-causing currently relies mostly on black-box techniques, such as editing the context and sampling again; the team plans to add activation decoding and mechanistic localization and to build tools that make such investigations systematic and automatic. Knowing the cause shows how common and easily triggered a behavior is and how prompting or training might change it.\n\nFor mechanistic localization the team mostly studies native components such as neurons and attention heads, rather than training sparse replacement models like the sparse autoencoders and transcoders of its earlier work. With AI interpretability assistants, the advantage of the sparsest decomposition shrinks, and hypotheses can be tested directly on the original model. The post also mentions recent work suggesting that many neurons in modern models are more interpretable than once thought. (Work on returning to neurons as the unit of interpretation is summarized on this site in [“Returning to the Neuron Basis, Part 1: Three Objections Answered”](neuron-basis-objections) and its Part 2.) The team also asks which behaviors can be localized, and how a behavior's components relate to the way training on it generalizes.\n\n[Plain]\nNeurons were long thought too tangled to read, each carrying several meanings, so researchers trained an easier-to-read replacement model beside the real one and read that instead.\nThe team now reads the real model's neurons and attention heads directly. With AI assistants helping, the detour matters less, and reading the original model removes the worry about what a replacement left out.\n\nGeneralization science aims to predict how training algorithms and data mixtures affect alignment, and in particular whether the character described in documents like Claude's constitution can be instilled more robustly so it generalizes widely. So far this has mostly meant empirical studies of fine-tuning; the aim is to tie them to mechanistic understanding and to inform the teams doing production alignment and character training.\n\nMetamodels, models that interpret other models' activations, are central to white-box monitoring. In recent months NLAs improved greatly and the oracle lens was developed, both now in production monitoring, and tuning the methods against varied evaluations raised performance substantially. Next, the team will test whether alternatives, such as variants that take in the KV cache of a whole context, add value.\n\nBasic science of LLM cognition refines the concepts used to reason about how models think. The idea of a ‘global workspace’, a small, privileged set of internal representations a model can verbalize and reason with, inspired the Jacobian, template and oracle lenses. (The global workspace and the Jacobian lens are summarized on this site in [“Global Workspace Theory in AI”](j-lens-global-workspace).) Because such advances are hard to plan and often come from serendipity, the team wants to keep room for this work alongside its applied goals.\n\n[Plain]\nA metamodel is a model that reads another model: it takes the numbers inside one model and puts out text a person can read about what they mean.\nHow far white-box monitoring can be trusted depends largely on how accurate that translation is.\n\n## What comes next\n\nThe team expects its priorities to keep changing quickly over the coming year, with model capabilities, safety concerns and which directions prove promising. It hopes to see more work on these directions outside Anthropic, especially on realistic alignment problems in complex agentic settings, and is hiring research scientists and research engineers.\n",
+          "tocLabel": "Contents",
+          "subjectsLabel": "Subjects",
+          "subjects": "Interpretability\nWhite-box monitoring\nAlignment\nActivation decoding\nGeneralization",
+          "refsLabel": "References",
+          "refs": "Jack Lindsey. Interpretability team priorities update. Transformer Circuits Thread, 3 December 2026. https://transformer-circuits.pub/2026/priorities-update/index.html",
+          "prevLabel": "Previous",
+          "prev": {
+            "title": "Word Meaning from the Brain's Kinds of Experience, Part 2: What the Ratings Showed",
+            "kind": "Close reading",
+            "year": "2026",
+            "id": "experiential-findings"
+          },
+          "nextLabel": "Next",
+          "next": {
+            "title": "AI Consciousness Atlas",
+            "kind": "Reading map",
+            "year": "2026",
+            "id": "ai-consciousness-atlas"
+          },
+          "figures": [
+            {
+              "src": "images/pu-fig1-en.png",
+              "ratio": "640/372",
+              "alt": "Schematic: on the left, a model box with internal activations inside. The upper route runs from the model through outputs and chain of thought to black-box monitoring; the lower route runs from the activations through a metamodel (NLA, Jacobian lens, template lens, oracle lens) to white-box monitoring. Inside the model box: thinking that is not verbalized never shows in the outputs",
+              "caption": "Fig. 1 — The two monitoring routes the post describes. Black-box monitoring reads outputs and written reasoning; white-box monitoring reads text descriptions that a metamodel decodes from activations. The post has no figures; this one was drawn for this article."
             }
           ]
         }
