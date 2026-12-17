@@ -47,20 +47,34 @@
     return String(text == null ? '' : text).replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, '$1').replace(/==/g, '').replace(/\s+/g, ' ').trim();
   }
 
-  /* A newline the author typed becomes a break. The three statements ask for
-     this — the rest of the site lets the measure decide where lines end. The break
-     is marked so a narrow sheet, which re-wraps at a different size, can stand
-     it down rather than inherit a break measured against the wide one.
-     A blank line is different: it parts two sentences that are meant to stand
-     apart, not a line measured against the wide sheet, so it holds at every
-     width — the phone shows the same paragraph break as the wide sheet. */
-  function authorBreaks(html) {
-    /* The space after the break matters: on a wide sheet it is swallowed as
-       leading whitespace on the new line, and on a narrow one — where the break
-       stands down — it is the only thing left keeping the two words apart. */
-    return html.split(/[ \t]*\n[ \t]*\n\s*/).map(function (part) {
-      return part.replace(/[ \t]*\n[ \t]*/g, '<br class="soft-break"> ');
-    }).join('<br><br>');
+  /* A newline the author typed starts a new line, at every width. The three
+     statements ask for this — the rest of the site lets the measure decide where
+     lines end. The author breaks a statement where its meaning breaks, so a phone
+     keeps the same lines as the wide sheet instead of re-wrapping the sentence
+     on its own and splitting a phrase ("AI를 깊이 / 이해하여"). Each typed line is
+     its own block, so a line too long for a phone wraps inside itself — balanced,
+     not with one word left over — and never runs into the next one.
+     A blank line parts two sentences that are meant to stand apart: an empty
+     line between them, as on the wide sheet. A highlight that runs across a
+     typed break is closed at the end of the line and opened again on the next,
+     so each line carries its own band. */
+  function authorBreaks(text, cls) {
+    var open = false;
+    return String(text == null ? '' : text).split(/[ \t]*\n[ \t]*\n\s*/).map(function (part) {
+      var lines = part.split(/[ \t]*\n[ \t]*/).map(function (line) {
+        var head = open ? '==' : '';
+        line.replace(/==/g, function () { open = !open; });
+        return (head + line + (open ? '==' : '')).replace(/====/g, '');
+      });
+      if (lines.length === 1) return { block: false, html: band(lines[0], cls) };
+      return { block: true, html: lines.map(function (line) {
+        return '<span class="line">' + band(line, cls) + '</span>';
+      }).join('') };
+    }).reduce(function (out, part, i, parts) {
+      /* After a block the next line starts on its own, so one <br> is the empty
+         line; after running text the first <br> only ends the line. */
+      return out + (i ? (parts[i - 1].block ? '<br>' : '<br><br>') : '') + part.html;
+    }, '');
   }
   function lines(text) {
     return String(text == null ? '' : text).split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
@@ -309,7 +323,7 @@
         '</article>';
     }).join('\n');
 
-    return '<h1 class="statement">' + authorBreaks(band(d.statement, 'band')) + '</h1>\n' +
+    return '<h1 class="statement">' + authorBreaks(d.statement, 'band') + '</h1>\n' +
       '<div class="works" style="--cols:' + cols + '">\n' + cards + '\n</div>';
   }
 
@@ -319,7 +333,7 @@
       var items = lines(g.items).map(function (t) { return '<div>' + esc(t) + '</div>'; }).join('');
       return '<div class="split">' + bracket(g.label) + '<div class="group-items">' + items + '</div></div>';
     }).join('\n');
-    return '<p class="lede">' + authorBreaks(band(d.statement, 'band')) + '</p>\n' +
+    return '<p class="lede">' + authorBreaks(d.statement, 'band') + '</p>\n' +
       '<div class="groups">\n' + groups + '\n</div>';
   }
 
@@ -354,7 +368,7 @@
         '</div>' +
       '</form>';
 
-    return '<p class="lede lede--narrow">' + authorBreaks(band(d.statement, 'band')) + '</p>\n' +
+    return '<p class="lede lede--narrow">' + authorBreaks(d.statement, 'band') + '</p>\n' +
       '<div class="split contact">' +
         '<div class="contact-col">' +
           '<div class="contact-block contact-block--email">' + bracket(d.emailLabel) +

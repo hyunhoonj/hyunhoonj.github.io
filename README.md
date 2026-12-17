@@ -148,10 +148,12 @@ private, the studio has to move to a separate private repository.
 
 The three statements — home, information, contact — take a typed line break;
 running prose does not, since a body paragraph has no fixed measure to break
-against. The break holds on a wide sheet only: it was chosen against a 36 or
-26px line, and a phone sets the same sentence smaller in a narrower column, so
-it stands the break down and wraps on its own. The space around the break
-survives either way.
+against. The break holds at every width: it is put where the meaning breaks, so
+a phone shows the same lines as the wide sheet. (It used to stand down on a
+phone, and the sentence then re-wrapped mid-phrase — 사람을 깊이, 그리고 AI를
+깊이 / 이해하여 ….) Each typed line is its own block; one too long for the
+phone's column wraps inside itself, balanced, so no word is left alone on a
+line. A highlight running across a break is split into one band per line.
 
 A table is one block, no blank lines inside it: the marker line, then one row
 per line with cells split by `|`. The first row is the head.
