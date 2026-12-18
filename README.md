@@ -183,6 +183,17 @@ something the canvas did not state:
   `.sheet`, not viewport queries, so the studio's 1200px preview keeps the wide
   layout however narrow the browser window is — and its phone preview gets the
   narrow one at real size.
+- **Where the phone sheet departs from turn 9.** Three changes, all below
+  620px. Section headings are 19px with 40px above them: turn 9's 17px with
+  15px above sat closer to the paragraph before than paragraphs sit to each
+  other. The 차례 is a `<details>` that folds to one line with the section
+  count, and the 주제 move under the references, so reading starts on the first
+  screen. The masthead, colophon, contents and 이전 / 다음 links get 44px touch
+  areas from stretched `::after` boxes, with no change to how they look. On
+  every sheet, a table wider than the column scrolls inside its own box, and
+  `.split` cells may shrink (`min-width: 0`), so one wide table can no longer
+  widen the page. On a wide sheet the contents stay open through
+  `::details-content`; a browser without it shows the toggle there too.
 - **Language switch.** The canvas has a Korean and an English version of each
   page but no control to move between them (it switched through canvas chrome).
   The masthead gets a third, quieter nav item — `English` / `한국어` — pointing at

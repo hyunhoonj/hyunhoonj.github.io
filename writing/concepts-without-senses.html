@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/concepts-without-senses.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>논문 읽기</span><span>,</span><span>2026.11</span><span>,</span><span>30분</span></div><div><h1 class="article-title">감각 없이 배운 LLM이 인간의 개념에서 놓치는 것</h1><p class="article-dek">LLM 네 개가 사람이 답한 것과 같은 설문으로 단어 4,442개를 평가했습니다. <span class="band">정서 같은 차원에서는 사람과 잘 맞았지만, 감각에서는 덜 맞았고 몸의 동작에서 가장 덜 맞았습니다.</span> 『네이처 인간 행동』에 실린 Xu et al.(2025)을 빠짐없이 정리합니다.</p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">언어만으로 개념을 배울 수 있는가</a></div><div>02 &nbsp;<a href="#section-2">두 가지 질문과 세 영역</a></div><div>03 &nbsp;<a href="#section-3">사람의 평가: 글래스고 규준과 랭커스터 규준</a></div><div>04 &nbsp;<a href="#section-4">모델에게 같은 설문을 하기</a></div><div>05 &nbsp;<a href="#section-5">결과 1: 차원별 상관</a></div><div>06 &nbsp;<a href="#section-6">결과 2: 개인 수준의 비교</a></div><div>07 &nbsp;<a href="#section-7">결과 3: 표상 유사성 분석</a></div><div>08 &nbsp;<a href="#section-8">시각 학습이 더해지면</a></div><div>09 &nbsp;<a href="#section-9">결과 검증 1: 단어의 구체성</a></div><div>10 &nbsp;<a href="#section-10">결과 검증 2: 다른 규준으로 다시 재기</a></div><div>11 &nbsp;<a href="#section-11">저자들의 해석</a></div><div>12 &nbsp;<a href="#section-12">저자들이 밝힌 한계</a></div><div>13 &nbsp;<a href="#section-13">맺음말</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>개념 표상</span><span>접지</span><span>감각운동 지식</span><span>멀티모달 학습</span><span>언어 모델</span></div></div></div><div class="article-body"><p>2025년, 『네이처 인간 행동(Nature Human Behaviour)』 9권에 「접지 없는 대형 언어 모델은 인간 개념의 비감각운동 특징은 되찾지만 감각운동 특징은 되찾지 못한다(Large language models without grounding recover non-sensorimotor but not sensorimotor features of human concepts)」라는 논문이 실렸습니다. 오하이오 주립대학교의 Qihui Xu와 홍콩 이공대학교의 Yingying Peng이 공동 제1저자이고, 프린스턴 대학교의 Samuel A. Nastase, 뉴욕 시립대학교의 Martin Chodorow, 홍콩 이공대학교의 Minghua Wu와 Ping Li가 함께 썼습니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">13</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">언어만으로 개념을 배울 수 있는가</a></div><div>02 &nbsp;<a href="#section-2">두 가지 질문과 세 영역</a></div><div>03 &nbsp;<a href="#section-3">사람의 평가: 글래스고 규준과 랭커스터 규준</a></div><div>04 &nbsp;<a href="#section-4">모델에게 같은 설문을 하기</a></div><div>05 &nbsp;<a href="#section-5">결과 1: 차원별 상관</a></div><div>06 &nbsp;<a href="#section-6">결과 2: 개인 수준의 비교</a></div><div>07 &nbsp;<a href="#section-7">결과 3: 표상 유사성 분석</a></div><div>08 &nbsp;<a href="#section-8">시각 학습이 더해지면</a></div><div>09 &nbsp;<a href="#section-9">결과 검증 1: 단어의 구체성</a></div><div>10 &nbsp;<a href="#section-10">결과 검증 2: 다른 규준으로 다시 재기</a></div><div>11 &nbsp;<a href="#section-11">저자들의 해석</a></div><div>12 &nbsp;<a href="#section-12">저자들이 밝힌 한계</a></div><div>13 &nbsp;<a href="#section-13">맺음말</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>개념 표상</span><span>접지</span><span>감각운동 지식</span><span>멀티모달 학습</span><span>언어 모델</span></div></div></div><div class="article-body"><p>2025년, 『네이처 인간 행동(Nature Human Behaviour)』 9권에 「접지 없는 대형 언어 모델은 인간 개념의 비감각운동 특징은 되찾지만 감각운동 특징은 되찾지 못한다(Large language models without grounding recover non-sensorimotor but not sensorimotor features of human concepts)」라는 논문이 실렸습니다. 오하이오 주립대학교의 Qihui Xu와 홍콩 이공대학교의 Yingying Peng이 공동 제1저자이고, 프린스턴 대학교의 Samuel A. Nastase, 뉴욕 시립대학교의 Martin Chodorow, 홍콩 이공대학교의 Minghua Wu와 Ping Li가 함께 썼습니다.</p>
 <p>논문이 묻는 것은 오래된 질문입니다. 장미 냄새를 맡아 보거나, 데이지 꽃잎을 만져 보거나, 들꽃 사이를 걸어 본 적 없이도 ‘꽃’이라는 개념을 온전히 가질 수 있을까요? 저자들은 감각과 운동 경험 없이 언어로 배운 대형 언어 모델(large language model, LLM)이 이 질문을 시험할 도구가 된다고 보고, LLM의 단어 평가를 사람의 평가와 견줍니다.</p>
 <p>이 글은 논문의 본문과 방법을 빠짐없이 정리한 것입니다. 주장과 해석은 모두 저자들의 것입니다. ‘쉬운 풀이’ 상자는 읽기를 돕기 위해 덧붙인 설명과 비유로, 원문에는 없습니다.</p>
 <h2 class="article-h2" id="section-1">언어만으로 개념을 배울 수 있는가</h2>
@@ -108,7 +108,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

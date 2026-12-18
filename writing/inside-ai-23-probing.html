@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-23-probing.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 23편</span><span>,</span><span>2026.11</span><span>,</span><span>9분</span></div><div><h1 class="article-title">프로빙</h1><p class="article-dek">프로브는 모델의 활성값에 어떤 정보가 담겨 있는지 묻는 가장 단순한 방법입니다. 활성값으로 작은 분류기를 학습시키고, 그 분류기가 잘 맞히는지 보면 됩니다. 이 책은 프로브를 길고 신중하게 다룹니다. <span class="band">성공해도 알 수 있는 것이 보기보다 적은데, 실패하면 알 수 있는 것은 그보다도 적기 때문입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">프로빙의 작동 방식</a></div><div>02 &nbsp;<a href="#section-2">인과성 문제</a></div><div>03 &nbsp;<a href="#section-3">통제 과제와 선택성</a></div><div>04 &nbsp;<a href="#section-4">복잡성과의 맞바꿈</a></div><div>05 &nbsp;<a href="#section-5">인과성 더하기: 망각 프로빙</a></div><div>06 &nbsp;<a href="#section-6">인과성 더하기: 프로브를 따라 패칭하기</a></div><div>07 &nbsp;<a href="#section-7">프로브와 귀속</a></div><div>08 &nbsp;<a href="#section-8">프로빙이 알맞은 때</a></div><div>09 &nbsp;<a href="#section-9">다시 보는 슬리퍼 에이전트 프로브</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>프로빙 분류기</span><span>통제 과제</span><span>선택성</span><span>망각 프로빙</span><span>가설 만들기</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 23편</span></div></div></div><div class="article-body"><p>프로브(probe)는 이 연재에 여러 번 나왔습니다. 2편에서는 특정 신호를 받으면 해로운 행동을 하도록 학습시킨 모델, 곧 슬리퍼 에이전트(sleeper agent)를 잡아냈고, 3편에서는 해석 방법의 한 갈래로 소개되었고, 14편에서는 이미 아는 개념을 탐지하는 일에서 희소 오토인코더(sparse autoencoder)를 이겼습니다. 이번 편에서는 이 책이 프로브를 본격적으로 다룬 8.6절(72–77쪽)을 읽습니다. 프로브는 신경망의 표현을 분석하는 데 가장 널리 쓰이는 도구에 속하고, 바로 그래서 이 책은 프로브가 무엇을 보여 줄 수 있고 무엇을 보여 줄 수 없는지를 길게 따집니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">9</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">프로빙의 작동 방식</a></div><div>02 &nbsp;<a href="#section-2">인과성 문제</a></div><div>03 &nbsp;<a href="#section-3">통제 과제와 선택성</a></div><div>04 &nbsp;<a href="#section-4">복잡성과의 맞바꿈</a></div><div>05 &nbsp;<a href="#section-5">인과성 더하기: 망각 프로빙</a></div><div>06 &nbsp;<a href="#section-6">인과성 더하기: 프로브를 따라 패칭하기</a></div><div>07 &nbsp;<a href="#section-7">프로브와 귀속</a></div><div>08 &nbsp;<a href="#section-8">프로빙이 알맞은 때</a></div><div>09 &nbsp;<a href="#section-9">다시 보는 슬리퍼 에이전트 프로브</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>프로빙 분류기</span><span>통제 과제</span><span>선택성</span><span>망각 프로빙</span><span>가설 만들기</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 23편</span></div></div></div><div class="article-body"><p>프로브(probe)는 이 연재에 여러 번 나왔습니다. 2편에서는 특정 신호를 받으면 해로운 행동을 하도록 학습시킨 모델, 곧 슬리퍼 에이전트(sleeper agent)를 잡아냈고, 3편에서는 해석 방법의 한 갈래로 소개되었고, 14편에서는 이미 아는 개념을 탐지하는 일에서 희소 오토인코더(sparse autoencoder)를 이겼습니다. 이번 편에서는 이 책이 프로브를 본격적으로 다룬 8.6절(72–77쪽)을 읽습니다. 프로브는 신경망의 표현을 분석하는 데 가장 널리 쓰이는 도구에 속하고, 바로 그래서 이 책은 프로브가 무엇을 보여 줄 수 있고 무엇을 보여 줄 수 없는지를 길게 따집니다.</p>
 <h2 class="article-h2" id="section-1">프로빙의 작동 방식</h2>
 <p>프로브는 모델의 한 층에서 얻은 활성값(activation)으로 입력의 어떤 성질, 예를 들어 품사, 감정, 개체명(named entity)의 종류를 예측하도록 학습시킨 분류기입니다. 선형 프로브(linear probe)가 가장 단순합니다. 활성값에 학습한 가중치를 곱하고 오프셋을 더한 다음, 그 결과를 예측으로 바꿉니다. 선형 프로브는 표현 공간의 곧은 방향 하나를 따라 그 성질을 읽어 낼 수 있는지, 곧 7편에서 본 선형 접근 가능성(linear accessibility)을 시험합니다. MLP 프로브(MLP probe)는 비선형 은닉층을 하나 이상 더해서, 더 유연한 함수로 그 성질을 되찾을 수 있는지 시험합니다.</p>
 <figure><div class="frame" style="aspect-ratio:640/300"><img src="../images/inside-23-probe-ko.png" alt="뉴런 축 두 개로 된 활성 공간. 어떤 개념에 해당하는 예시의 활성값은 한쪽에 X 표시로, 해당하지 않는 예시의 활성값은 다른 쪽에 O 표시로 모여 있습니다. 직선으로 된 결정 경계가 둘을 가르고, 그 경계에 수직인 화살표가 프로브 방향을 나타냅니다."></div><figcaption>도판 1 — 8.6절에 있는 이 책의 그림 13을 따른 선형 프로브입니다. 정확도가 높다는 것은 그 개념을 표현에서 읽어 낼 수 있다는 뜻일 뿐, 모델 자신이 그 개념을 읽는다는 뜻은 아닙니다.</figcaption></figure>
@@ -57,7 +57,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-06-circuits.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 6편</span><span>,</span><span>2026.11</span><span>,</span><span>6분</span></div><div><h1 class="article-title">회로</h1><p class="article-dek">특징 하나하나가 무엇을 뜻하는지 안다고 해서, 모델이 어떻게 답에 이르는지 아는 것은 아닙니다. 그 과정을 설명하려고 이 책은 회로라는 개념을 씁니다. <span class="band">구성 요소와 특징을 정보가 흐르는 화살표로 이은 작은 그래프로, 모델이 어떤 행동을 어떻게 만들어 내는지 설명합니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">메커니즘과 회로</a></div><div>02 &nbsp;<a href="#section-2">이 책이 드는 두 가지 예</a></div><div>03 &nbsp;<a href="#section-3">능력 회로</a></div><div>04 &nbsp;<a href="#section-4">질의 수준 회로</a></div><div>05 &nbsp;<a href="#section-5">기초를 한 문단으로</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>회로</span><span>메커니즘</span><span>간접 목적어 찾기</span><span>능력 회로</span><span>질의 수준 회로</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 6편</span></div></div></div><div class="article-body"><p>4편과 5편은 두 종류의 벽돌을 마련했습니다. 하나는 트랜스포머가 계산에 쓰는 구성 요소, 곧 잔차 스트림(residual stream)에서 읽고 거기에 더하는 어텐션 헤드와 MLP입니다. 다른 하나는 무엇이 표현되어 있는지 말할 때 쓰는 단위, 곧 뉴런과 더 일반적으로는 특징(feature)입니다. 이번 편은 이 둘을 합칩니다. 이 책의 4.5절(25–26쪽)을 다루는데, 이 절은 회로(circuit)라는 개념과 회로 연구의 두 갈래를 소개합니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">메커니즘과 회로</a></div><div>02 &nbsp;<a href="#section-2">이 책이 드는 두 가지 예</a></div><div>03 &nbsp;<a href="#section-3">능력 회로</a></div><div>04 &nbsp;<a href="#section-4">질의 수준 회로</a></div><div>05 &nbsp;<a href="#section-5">기초를 한 문단으로</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>회로</span><span>메커니즘</span><span>간접 목적어 찾기</span><span>능력 회로</span><span>질의 수준 회로</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 6편</span></div></div></div><div class="article-body"><p>4편과 5편은 두 종류의 벽돌을 마련했습니다. 하나는 트랜스포머가 계산에 쓰는 구성 요소, 곧 잔차 스트림(residual stream)에서 읽고 거기에 더하는 어텐션 헤드와 MLP입니다. 다른 하나는 무엇이 표현되어 있는지 말할 때 쓰는 단위, 곧 뉴런과 더 일반적으로는 특징(feature)입니다. 이번 편은 이 둘을 합칩니다. 이 책의 4.5절(25–26쪽)을 다루는데, 이 절은 회로(circuit)라는 개념과 회로 연구의 두 갈래를 소개합니다.</p>
 <h2 class="article-h2" id="section-1">메커니즘과 회로</h2>
 <p>이 책은 모델 안에서 특정한 행동을 만들어 내는 짜임새를 메커니즘(mechanism)이라고 부릅니다. 활성값(activation), 그 안에서 무언가를 나타내는 단위, 그리고 거기에 가해지는 변환을 한데 묶어 부르는 말입니다. 메커니즘을 찾아내고 이해하는 것이 기계적 해석 가능성(mechanistic interpretability)의 중심 목표입니다.</p>
 <p>메커니즘을 설명하는 흔한 방법이 회로입니다. 입력 하나를 받아 모델이 계산하는 모든 것을 그래프로 늘어놓는다고 상상해 봅시다. 각 노드는 어떤 층의 어텐션 모듈이나 MLP 같은 구성 요소이거나, 특징 같은 표현 단위입니다. 각 화살표는 한 노드에서 다른 노드로 정보가 흐르거나, 흐르는 도중에 변환되는 것을 나타냅니다. 정보는 층을 따라 앞으로만 흐르므로 이 그래프에는 고리가 없습니다. 이 책의 용어로는 방향성 비순환 그래프(directed acyclic graph)입니다.</p>
@@ -50,7 +50,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

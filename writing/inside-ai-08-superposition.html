@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-08-superposition.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 8편</span><span>,</span><span>2026.11</span><span>,</span><span>6분</span></div><div><h1 class="article-title">중첩 가설</h1><p class="article-dek">차원이 몇천 개뿐인 모델이 개념을 수백만 개 다뤄야 할 수도 있습니다. 중첩 가설은 모델이 특징들에게 공간을 나눠 쓰게 해서 이를 해낸다고 말합니다. <span class="band">그렇다면 뉴런 하나가 그토록 자주 여러 가지를 한꺼번에 뜻하는 이유도 설명될 것입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">가설</a></div><div>02 &nbsp;<a href="#section-2">나눠 쓰는 것이 이득일 수 있는 이유</a></div><div>03 &nbsp;<a href="#section-3">증거</a></div><div>04 &nbsp;<a href="#section-4">아직은 가설</a></div><div>05 &nbsp;<a href="#section-5">설계의 문제로 본 중첩</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>중첩</span><span>다의성</span><span>거의 직교</span><span>희소성</span><span>설계로 얻는 해석 가능성</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 8편</span></div></div></div><div class="article-body"><p>7편의 가설은 개념이 방향이라고 말했습니다. 이번 편은 모델이 방향을 몇 개나 쓸 수 있는지, 그리고 필요한 방향이 공간에 들어갈 수 있는 것보다 많을 때 무슨 일이 일어나는지 묻습니다. 이 책의 5.2절(28–30쪽)을 다룹니다. 여기서 다루는 중첩(superposition) 가설은 5편의 다의적(polysemantic) 뉴런을 설명하는 가장 흔한 답이고, 다음 부에서 다룰 도구들이 나온 이유이기도 합니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">가설</a></div><div>02 &nbsp;<a href="#section-2">나눠 쓰는 것이 이득일 수 있는 이유</a></div><div>03 &nbsp;<a href="#section-3">증거</a></div><div>04 &nbsp;<a href="#section-4">아직은 가설</a></div><div>05 &nbsp;<a href="#section-5">설계의 문제로 본 중첩</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>중첩</span><span>다의성</span><span>거의 직교</span><span>희소성</span><span>설계로 얻는 해석 가능성</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 8편</span></div></div></div><div class="article-body"><p>7편의 가설은 개념이 방향이라고 말했습니다. 이번 편은 모델이 방향을 몇 개나 쓸 수 있는지, 그리고 필요한 방향이 공간에 들어갈 수 있는 것보다 많을 때 무슨 일이 일어나는지 묻습니다. 이 책의 5.2절(28–30쪽)을 다룹니다. 여기서 다루는 중첩(superposition) 가설은 5편의 다의적(polysemantic) 뉴런을 설명하는 가장 흔한 답이고, 다음 부에서 다룰 도구들이 나온 이유이기도 합니다.</p>
 <h2 class="article-h2" id="section-1">가설</h2>
 <p>중첩 가설은 모델의 은닉 상태(hidden state)가 차원 수보다 많은 특징(feature)을 담고 있다고 말합니다. 모델이 d개의 차원에 m개의 특징을 표현한다면, 이 가설은 m이 d보다 훨씬 크다고 주장합니다.</p>
 <p>여기서 두 가지 결과가 나옵니다. 첫째, 특징들이 모두 서로 직교(orthogonal)할 수는 없습니다. 두 방향이 직교한다는 것은 서로 직각을 이룬다는 뜻입니다. 한 방향으로 움직여도 다른 방향으로는 전혀 움직이지 않습니다. d차원 공간에는 서로 모두 직각인 방향이 많아야 d개 들어갑니다. 특징이 그보다 많으면 일부는 겹칠 수밖에 없습니다.</p>
@@ -48,7 +48,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-26-watching-learning.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 26편</span><span>,</span><span>2026.11</span><span>,</span><span>12분</span></div><div><h1 class="article-title">모델이 배우는 과정 지켜보기</h1><p class="article-dek">해석 가능성 연구는 대부분 다 만들어진 모델을 봅니다. 하지만 모델은 학습 과정의 산물이고, 학습 도중에 저장해 둔 체크포인트를 따라가 보면 무엇이 언제 생기는지, 무엇이 남는지, 겉으로 드러나지 않게 무엇이 조용히 바뀌는지 알 수 있습니다. <span class="band">시간은 설명을 시험하는 도구가 되기도 합니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">데이터가 정하는 것</a></div><div>02 &nbsp;<a href="#section-2">특징은 생기고, 자리 잡고, 움직인다</a></div><div>03 &nbsp;<a href="#section-3">도구로서의 시간</a></div><div>04 &nbsp;<a href="#section-4">분기 실행</a></div><div>05 &nbsp;<a href="#section-5">설명은 얼마나 오래 유효한가</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>학습 동역학</span><span>체크포인트</span><span>단순성 편향</span><span>특징 표류</span><span>분기 실행</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 26편</span></div></div></div><div class="article-body"><p>25편은 이 연재가 지금까지 다루지 않은 차원 하나, 곧 시간을 예고하며 끝났습니다. 이번 편부터 학습과 데이터를 다루는 새 부가 시작됩니다. 이번 편에서는 이 책 10장의 앞부분인 10.1절과 10.2절(83–86쪽)을 읽습니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">데이터가 정하는 것</a></div><div>02 &nbsp;<a href="#section-2">특징은 생기고, 자리 잡고, 움직인다</a></div><div>03 &nbsp;<a href="#section-3">도구로서의 시간</a></div><div>04 &nbsp;<a href="#section-4">분기 실행</a></div><div>05 &nbsp;<a href="#section-5">설명은 얼마나 오래 유효한가</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>학습 동역학</span><span>체크포인트</span><span>단순성 편향</span><span>특징 표류</span><span>분기 실행</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 26편</span></div></div></div><div class="article-body"><p>25편은 이 연재가 지금까지 다루지 않은 차원 하나, 곧 시간을 예고하며 끝났습니다. 이번 편부터 학습과 데이터를 다루는 새 부가 시작됩니다. 이번 편에서는 이 책 10장의 앞부분인 10.1절과 10.2절(83–86쪽)을 읽습니다.</p>
 <p>해석 가능성 연구는 대부분 학습이 끝난 모델을 고정된 것으로 다룹니다. 활성값(activation)이 무엇을 표현하는지, 어떤 구성 요소가 어떤 행동을 맡는지, 개입하면 출력이 어떻게 바뀌는지를 묻는데, 언제나 특정한 체크포인트(checkpoint) 하나, 곧 저장해 둔 모델 사본 하나를 놓고 묻습니다. 하지만 모델은 완성된 채로 세상에 나오지 않습니다. 모델은 학습 과정의 산물입니다. 요즘은 학습 중간의 체크포인트까지 공개하는 모델 모음이 있어서 학습 경로 전체를 체계적으로 연구할 수 있게 되었습니다. 공개된 Pile 말뭉치로 학습한 Pythia가 그런 예입니다.</p>
 <p>이 책은 두 가지 목표를 구분합니다. 종단 분석(longitudinal analysis)은 학습 동역학(learning dynamics), 곧 학습하는 동안 모델이 바뀌는 방식 자체를 설명할 대상으로 봅니다. 학습하는 동안 메커니즘이 어떻게, 왜 생기고, 바뀌고, 자리 잡고, 사라지는지를 묻습니다. 두 번째 목표에서는 학습 동역학을 도구로 씁니다. 체크포인트 사이의 변화는 메커니즘을 찾고, 서로 경쟁하는 설명 가운데 하나를 고르고, 나중의 능력이나 실패를 예측하고, 학습에 개입하는 방향을 정하는 데 도움이 됩니다. 이 책은 모델의 내부는 그 발달 과정에 비추어 볼 때에만 온전히 이해할 수 있다는 Saphra의 주장을 인용합니다. 마지막 체크포인트만 분석하면 거기서 찾은 구조의 기능이나 기원을 잘못 짚을 위험이 있다는 것입니다.</p>
 <h2 class="article-h2" id="section-1">데이터가 정하는 것</h2>
@@ -55,7 +55,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

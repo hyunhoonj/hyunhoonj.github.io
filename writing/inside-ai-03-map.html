@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-03-map.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 3편</span><span>,</span><span>2026.11</span><span>,</span><span>12분</span></div><div><h1 class="article-title">해석 가능성 연구의 지도</h1><p class="article-dek">해석 가능성은 방법 하나가 아니라 여러 방법의 묶음이고, 방법마다 내놓는 증거의 강도가 크게 다릅니다. 이 책의 3장은 이 방법들을 정리하면서, <span class="band">메커니즘을 들여다보는 일이 언제 정말로 필요하고 언제 더 간단한 방법으로 충분한지</span> 묻습니다.</p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">행동 기반 방법</a></div><div>02 &nbsp;<a href="#section-2">개념 기반 접근</a></div><div>03 &nbsp;<a href="#section-3">입력 귀속과 살리언시</a></div><div>04 &nbsp;<a href="#section-4">프로빙</a></div><div>05 &nbsp;<a href="#section-5">기계적 방법</a></div><div>06 &nbsp;<a href="#section-6">기계적 이해가 꼭 필요해지는 때</a></div><div>07 &nbsp;<a href="#section-7">기계적 분석의 한계</a></div><div>08 &nbsp;<a href="#section-8">정리</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>행동 기반 방법</span><span>개념 병목 모델</span><span>살리언시 맵</span><span>프로빙</span><span>히드라 효과</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 3편</span></div></div></div><div class="article-body"><p>2편은 시험 점수만으로는 모델이 어떻게 작동하는지 알 수 없으니, 안을 들여다보는 방법이 필요하다는 결론으로 끝났습니다. 그런데 &#39;해석 가능성(interpretability)&#39;이라는 말에는 여러 다른 방법이 들어 있습니다. 방법마다 내놓는 증거가 다르고, 그 증거로 뒷받침할 수 있는 주장의 강도가 다르고, 실제로 쓸모 있는 상황도 다릅니다. 이번 편은 이 책의 3장(16–21쪽)을 다룹니다. 3장은 이 방법들을 몇 갈래로 나누고, 핵심 질문 하나를 던집니다. 기계적 분석은 언제 꼭 필요하고, 언제 더 간단한 방법으로 충분할까요?</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">8</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">행동 기반 방법</a></div><div>02 &nbsp;<a href="#section-2">개념 기반 접근</a></div><div>03 &nbsp;<a href="#section-3">입력 귀속과 살리언시</a></div><div>04 &nbsp;<a href="#section-4">프로빙</a></div><div>05 &nbsp;<a href="#section-5">기계적 방법</a></div><div>06 &nbsp;<a href="#section-6">기계적 이해가 꼭 필요해지는 때</a></div><div>07 &nbsp;<a href="#section-7">기계적 분석의 한계</a></div><div>08 &nbsp;<a href="#section-8">정리</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>행동 기반 방법</span><span>개념 병목 모델</span><span>살리언시 맵</span><span>프로빙</span><span>히드라 효과</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 3편</span></div></div></div><div class="article-body"><p>2편은 시험 점수만으로는 모델이 어떻게 작동하는지 알 수 없으니, 안을 들여다보는 방법이 필요하다는 결론으로 끝났습니다. 그런데 &#39;해석 가능성(interpretability)&#39;이라는 말에는 여러 다른 방법이 들어 있습니다. 방법마다 내놓는 증거가 다르고, 그 증거로 뒷받침할 수 있는 주장의 강도가 다르고, 실제로 쓸모 있는 상황도 다릅니다. 이번 편은 이 책의 3장(16–21쪽)을 다룹니다. 3장은 이 방법들을 몇 갈래로 나누고, 핵심 질문 하나를 던집니다. 기계적 분석은 언제 꼭 필요하고, 언제 더 간단한 방법으로 충분할까요?</p>
 <p>이 책은 다섯 갈래의 방법을 살펴봅니다. 그중 일부는 기계적 해석 가능성(mechanistic interpretability) 자체가 아니라 자연어 처리와 표현 학습(representation learning)이라는 더 넓은 연구 공동체에서 나왔습니다. 이 방법들은 지금도 널리 쓰입니다. 기계적 연구를 보완할 때도 있고, 대신할 때도 있습니다.</p>
 <h2 class="article-h2" id="section-1">행동 기반 방법</h2>
 <p>행동 기반 방법은 입력과 출력으로 모델을 연구합니다. 대규모 언어 모델이 나오기 전, 연구자들은 언어 모델이 문법을 제대로 익혔는지 꼼꼼히 시험했습니다. 예를 들어 동사가 여러 단어 떨어진 곳에 있는 주어에 맞춰 단수형과 복수형을 제대로 고르는지 보는 식이었습니다. 오늘날의 행동 평가는 훨씬 넓은 범위를 다룹니다. 전문 분야와 학문 지식, 긴 문서의 이해, 수학적 추론, 코딩 능력까지 잽니다.</p>
@@ -68,7 +68,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

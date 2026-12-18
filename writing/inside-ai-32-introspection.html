@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-32-introspection.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 32편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">모델이 자신을 설명할 수 있을까</h1><p class="article-dek">모델이 왜 그렇게 했는지 알아내는 가장 간단한 방법은 모델에게 묻는 것입니다. 내성 해석 가능성은 이 생각을 진지하게 받아들입니다. 이 책은 모델이 자기 자신에 대해 하는 설명이 빗나가는 네 가지 방식, 그 설명을 확인하는 네 가지 시험, 그리고 그 설명을 믿고 맡겨도 되는 일과 그렇지 않은 일을 정리합니다. <span class="band">자기 보고는 시험해 볼 가설이고, 그 자체로는 약한 증거입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">자기 자신의 설명자가 되는 모델</a></div><div>02 &nbsp;<a href="#section-2">자기 설명이 오해를 부르는 이유</a></div><div>03 &nbsp;<a href="#section-3">학습이 도움이 될 수 있다</a></div><div>04 &nbsp;<a href="#section-4">자기 보고를 위한 네 가지 시험</a></div><div>05 &nbsp;<a href="#section-5">언제 쓸 것인가</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>내성</span><span>자기 설명</span><span>작화</span><span>검증</span><span>특권적 접근</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 32편</span></div></div></div><div class="article-body"><p>31편은 여섯 가지 연구 방향을 소개했습니다. 이번 편은 그 가운데 다섯 번째인 내성 해석 가능성(introspective interpretability)을 다룹니다. 읽을 곳은 이 책의 12.5절(105–107쪽)입니다. 9편에서는 특권적 접근 가설(privileged access hypothesis)을 만났습니다. 모델이 바깥에서는 보기 어려운 자기 자신에 관한 것을 알고 있을지도 모른다는 생각입니다. 22편에서는 모델에게 자신의 활성값(activation)을 설명하게 하는 방법들을 만났습니다. 여기서 이 책은 더 넓고 현실적인 질문을 던집니다. 모델이 자신에 대해 하는 말을 얼마나 믿을 수 있을까요?</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">자기 자신의 설명자가 되는 모델</a></div><div>02 &nbsp;<a href="#section-2">자기 설명이 오해를 부르는 이유</a></div><div>03 &nbsp;<a href="#section-3">학습이 도움이 될 수 있다</a></div><div>04 &nbsp;<a href="#section-4">자기 보고를 위한 네 가지 시험</a></div><div>05 &nbsp;<a href="#section-5">언제 쓸 것인가</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>내성</span><span>자기 설명</span><span>작화</span><span>검증</span><span>특권적 접근</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 32편</span></div></div></div><div class="article-body"><p>31편은 여섯 가지 연구 방향을 소개했습니다. 이번 편은 그 가운데 다섯 번째인 내성 해석 가능성(introspective interpretability)을 다룹니다. 읽을 곳은 이 책의 12.5절(105–107쪽)입니다. 9편에서는 특권적 접근 가설(privileged access hypothesis)을 만났습니다. 모델이 바깥에서는 보기 어려운 자기 자신에 관한 것을 알고 있을지도 모른다는 생각입니다. 22편에서는 모델에게 자신의 활성값(activation)을 설명하게 하는 방법들을 만났습니다. 여기서 이 책은 더 넓고 현실적인 질문을 던집니다. 모델이 자신에 대해 하는 말을 얼마나 믿을 수 있을까요?</p>
 <h2 class="article-h2" id="section-1">자기 자신의 설명자가 되는 모델</h2>
 <p>내성 해석 가능성은 설명 대상인 모델 자신을 설명자로 씁니다. 실용적인 면에서 가장 큰 장점은 누구나 쓸 수 있다는 것입니다. 모델이 자기 내부를 들여다볼 수 있다면, 곧 내성(introspection)할 수 있다면, 그 결정을 설명하는 데 모델 내부에 접근할 필요도, 특별한 도구도 없습니다. 배포된 모델에게 평범한 채팅 창에서 후속 질문을 하나 던지기만 하면, 누구든 자기 설명(self-explanation), 곧 자기 보고(self-report)를 얻을 수 있습니다.</p>
 <p>이 방향은 9편의 특권적 접근 가설에서 힘을 얻습니다. 모델은 바깥에서 하는 분석만으로는 알아내기 어려운 내부 정보에 접근할 수 있을지도 모릅니다. 바깥의 분석이 보통의 기계적(mechanistic) 분석이든, 다른 모델을 설명자로 쓰는 분석이든 마찬가지입니다. 최근 연구는 이 생각을 바탕으로 모델을 미세 조정(fine-tuning)해서, 자신의 내부 추론, 행동 경향, 목표, 심지어 학습이 일으킨 가중치의 변화까지 충실하게 보고하게 했습니다.</p>
@@ -52,7 +52,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

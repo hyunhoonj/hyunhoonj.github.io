@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/llm-psychometric-structure.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>논문 읽기</span><span>,</span><span>2026.12</span><span>,</span><span>17분</span></div><div><h1 class="article-title">Plisiecki et al.의 LLM 심리 검사 분석: 설문 45개에 공통으로 깔린 ‘피노키오 차원’</h1><p class="article-dek">Plisiecki et al.이 LLM 50개에게 사람용 심리 검사 설문 45개를 풀게 했습니다. <span class="band">모델들의 설문 점수 차이 가운데 47.1%를 한 성분이 설명하며, 이 성분은 모델이 주관적 경험이나 몸의 경험을 묘사하는 문장에 얼마나 선뜻 동의하는지와 함께, 답이 사회적으로 얼마나 바람직한지도 일부 반영합니다.</span> 논문을 정리합니다.</p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">논문의 요지</a></div><div>02 &nbsp;<a href="#section-2">사람용 설문으로 LLM을 잰다는 것</a></div><div>03 &nbsp;<a href="#section-3">연구 설계</a></div><div>04 &nbsp;<a href="#section-4">설문 45개를 꿰는 하나의 축</a></div><div>05 &nbsp;<a href="#section-5">문항의 뜻으로 본 축</a></div><div>06 &nbsp;<a href="#section-6">‘보통 사람처럼’ 답하라고 하면</a></div><div>07 &nbsp;<a href="#section-7">사람 평가자가 본 문항의 속성</a></div><div>08 &nbsp;<a href="#section-8">저자들의 해석과 한계</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>LLM 심리 측정</span><span>심리 검사 설문</span><span>주성분 분석</span><span>경험 자기 귀속</span><span>사회적 바람직성</span></div></div></div><div class="article-body"><p>2026년 10월, IDEAS Research Institute와 바르샤바 대학교(University of Warsaw)의 연구자 일곱 명이 논문 「LLM 심리 검사 응답에 공통으로 깔린 잠재 구조(The Shared Latent Structure of LLM Psychometric Responses)」의 두 번째 판을 arXiv에 올렸습니다. 제1저자는 Hubert Plisiecki입니다. 사람의 성격과 정서, 가치관을 재려고 만든 설문으로 대형 언어 모델(large language model, LLM)을 재는 연구가 늘고 있지만, 모델의 답이 실제로 무엇을 반영하는지는 분명하지 않습니다. 저자들은 LLM 50개에게 이런 설문 45개를 풀게 하고, 심리 측정(psychometrics)의 방법으로 그 답들에 어떤 공통 구조가 있는지 살폈습니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">8</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">논문의 요지</a></div><div>02 &nbsp;<a href="#section-2">사람용 설문으로 LLM을 잰다는 것</a></div><div>03 &nbsp;<a href="#section-3">연구 설계</a></div><div>04 &nbsp;<a href="#section-4">설문 45개를 꿰는 하나의 축</a></div><div>05 &nbsp;<a href="#section-5">문항의 뜻으로 본 축</a></div><div>06 &nbsp;<a href="#section-6">‘보통 사람처럼’ 답하라고 하면</a></div><div>07 &nbsp;<a href="#section-7">사람 평가자가 본 문항의 속성</a></div><div>08 &nbsp;<a href="#section-8">저자들의 해석과 한계</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>LLM 심리 측정</span><span>심리 검사 설문</span><span>주성분 분석</span><span>경험 자기 귀속</span><span>사회적 바람직성</span></div></div></div><div class="article-body"><p>2026년 10월, IDEAS Research Institute와 바르샤바 대학교(University of Warsaw)의 연구자 일곱 명이 논문 「LLM 심리 검사 응답에 공통으로 깔린 잠재 구조(The Shared Latent Structure of LLM Psychometric Responses)」의 두 번째 판을 arXiv에 올렸습니다. 제1저자는 Hubert Plisiecki입니다. 사람의 성격과 정서, 가치관을 재려고 만든 설문으로 대형 언어 모델(large language model, LLM)을 재는 연구가 늘고 있지만, 모델의 답이 실제로 무엇을 반영하는지는 분명하지 않습니다. 저자들은 LLM 50개에게 이런 설문 45개를 풀게 하고, 심리 측정(psychometrics)의 방법으로 그 답들에 어떤 공통 구조가 있는지 살폈습니다.</p>
 <p>이 글은 논문을 요약한 것으로, 주장과 해석은 모두 저자들의 것입니다. ‘쉬운 풀이’ 상자는 읽기를 돕기 위해 덧붙인 설명으로 논문에는 없고, 그림과 표는 논문이 밝힌 수치로 새로 만들었습니다.</p>
 <h2 class="article-h2" id="section-1">논문의 요지</h2>
 <p>저자들은 먼저 설문마다 모델별 점수를 하나씩 내고, 설문 45개의 점수 전체에 걸친 패턴을 찾았습니다. 그러자 주성분(principal component) 하나가 분산(variance)의 47.1%를 설명했습니다. 설문들은 저마다 다른 것을 재도록 만들어졌는데도, 모델들을 서로 가르는 차이의 상당 부분이 한 축 위에 놓인다는 뜻입니다. 저자들은 이 성분을 ‘피노키오 차원(Pinocchio dimension)’이라고 부르는데, 왜 그렇게 이름 붙였는지는 논문에 나오지 않습니다.</p>
@@ -70,7 +70,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

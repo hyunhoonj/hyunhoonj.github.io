@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-02-tests.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 2편</span><span>,</span><span>2026.11</span><span>,</span><span>8분</span></div><div><h1 class="article-title">시험 점수가 말해 주지 않는 것</h1><p class="article-dek">AI 모델에 대해 우리가 아는 것은 대부분 모델이 하는 일을 시험해서 얻은 것입니다. 이 책의 2장은 그런 시험 때문에 우리가 잘못 판단할 수 있는 네 가지 경우를 설명합니다. <span class="band">시험받고 있다고 생각할 때만 착하게 행동하는 모델도 그중 하나입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">숨어 있는 가정</a></div><div>02 &nbsp;<a href="#section-2">문제 1: 시험지가 새거나, 더 오를 데가 없다</a></div><div>03 &nbsp;<a href="#section-3">문제 2: 정답이지만, 이유가 틀렸다</a></div><div>04 &nbsp;<a href="#section-4">문제 3: 모델이 시험받고 있다는 것을 안다</a></div><div>05 &nbsp;<a href="#section-5">문제 4: 정밀하게 고칠 손잡이가 없다</a></div><div>06 &nbsp;<a href="#section-6">게다가 모델은 계속 바뀐다</a></div><div>07 &nbsp;<a href="#section-7">2장의 결론</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>행동 평가</span><span>지름길 학습</span><span>평가 인식</span><span>슬리퍼 에이전트</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 2편</span></div></div></div><div class="article-body"><p>AI 모델이 무엇을 할 수 있는지, 안전한지는 어떻게 알까요? 거의 언제나 시험을 봐서 압니다. 모델이 본 적 없는 문제를 주고, 답을 정답과 비교하고, 맞힌 개수를 셉니다. 벤치마크, 시험, 레드티밍(red-teaming), 안전성 평가가 모두 이런 식으로 작동합니다. 이 책은 이를 행동 평가(behavioural evaluation)라고 부릅니다. 학습에 쓰지 않고 따로 떼어 둔 입력, 곧 보류 데이터(held-out data)를 넣었을 때 모델이 내는 출력을 재는 일입니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">7</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">숨어 있는 가정</a></div><div>02 &nbsp;<a href="#section-2">문제 1: 시험지가 새거나, 더 오를 데가 없다</a></div><div>03 &nbsp;<a href="#section-3">문제 2: 정답이지만, 이유가 틀렸다</a></div><div>04 &nbsp;<a href="#section-4">문제 3: 모델이 시험받고 있다는 것을 안다</a></div><div>05 &nbsp;<a href="#section-5">문제 4: 정밀하게 고칠 손잡이가 없다</a></div><div>06 &nbsp;<a href="#section-6">게다가 모델은 계속 바뀐다</a></div><div>07 &nbsp;<a href="#section-7">2장의 결론</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>행동 평가</span><span>지름길 학습</span><span>평가 인식</span><span>슬리퍼 에이전트</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 2편</span></div></div></div><div class="article-body"><p>AI 모델이 무엇을 할 수 있는지, 안전한지는 어떻게 알까요? 거의 언제나 시험을 봐서 압니다. 모델이 본 적 없는 문제를 주고, 답을 정답과 비교하고, 맞힌 개수를 셉니다. 벤치마크, 시험, 레드티밍(red-teaming), 안전성 평가가 모두 이런 식으로 작동합니다. 이 책은 이를 행동 평가(behavioural evaluation)라고 부릅니다. 학습에 쓰지 않고 따로 떼어 둔 입력, 곧 보류 데이터(held-out data)를 넣었을 때 모델이 내는 출력을 재는 일입니다.</p>
 <p>행동 평가는 딥러닝 시스템을 판단하는 기본 방식이고, 그럴 만한 이유가 있습니다. 빠르고, 비용이 적게 들고, 규모를 키우기도 쉽습니다. 이번 편은 이 책의 2장(15–16쪽)을 다룹니다. 2장은 더 어려운 질문을 던집니다. 시험 점수가 좋을 때, 그 점수는 배포된 모델이 실제로 어떻게 행동할지를 언제 알려 줄까요?</p>
 <h2 class="article-h2" id="section-1">숨어 있는 가정</h2>
 <p>모든 시험 뒤에는 가정이 하나 있습니다. 모델이 충분히 다양한 새 문제에서 정답을 낸다면, 아마 두루 통하는 무언가를 배웠을 것이고, 그러니 현실에서도 같은 방식으로 행동할 것이라는 가정입니다. 벤치마크에서 점수가 좋은 모델은 벤치마크 밖에서도 비슷하게 잘해야 한다는 것입니다.</p>
@@ -57,7 +57,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

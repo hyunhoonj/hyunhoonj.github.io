@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/j-plus-plus-lens.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>연구 읽기</span><span>,</span><span>2026.11</span><span>,</span><span>15분</span></div><div><h1 class="article-title">렌즈를 닦으면 보이는 것</h1><p class="article-dek">J++ 렌즈는 J-lens를 고친 도구입니다. <span class="band">잡음 섞인 기울기를 걸러 내자 모델이 품은 생각이 훨씬 더 많이, 더 일찍 읽혔습니다</span>. 무엇이 바뀌었고, 얼마나 나아졌으며, 무엇을 뜻하는지 읽어 봅니다.</p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">흐린 렌즈</a></div><div>02 &nbsp;<a href="#section-2">평균이 망가지는 이유</a></div><div>03 &nbsp;<a href="#section-3">세 가지 수정</a></div><div>04 &nbsp;<a href="#section-4">얼마나 나아졌나</a></div><div>05 &nbsp;<a href="#section-5">흰곰을 생각하지 마세요</a></div><div>06 &nbsp;<a href="#section-6">따져 볼 점</a></div><div>07 &nbsp;<a href="#section-7">의식 논의에 주는 것</a></div><div>08 &nbsp;<a href="#section-8">무엇을 뜻하나</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>J++ 렌즈</span><span>J-lens</span><span>해석 가능성</span><span>전역 작업 공간</span></div></div></div><div class="article-body"><p>2026년 7월, Anthropic의 해석 가능성(interpretability) 팀은 언어 모델 중간 층의 상태를 단어로 읽어 내는 도구인 야코비안 렌즈(Jacobian lens, J-lens)를 내놓았습니다. 이 도구를 소개한 논문은 앞서 이곳에서 자세히 읽었습니다. 그 논문이 그린 그림은 인상적이었습니다. 모델 안에는 말로 꺼낼 수 있는 작은 표상(representation) 묶음이 있고, 모델은 이 묶음을 써서 보고하고, 자기 생각을 조절하고, 추론합니다. 의식 연구에서 말하는 전역 작업 공간(global workspace)과 많이 닮은 모습입니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">8</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">흐린 렌즈</a></div><div>02 &nbsp;<a href="#section-2">평균이 망가지는 이유</a></div><div>03 &nbsp;<a href="#section-3">세 가지 수정</a></div><div>04 &nbsp;<a href="#section-4">얼마나 나아졌나</a></div><div>05 &nbsp;<a href="#section-5">흰곰을 생각하지 마세요</a></div><div>06 &nbsp;<a href="#section-6">따져 볼 점</a></div><div>07 &nbsp;<a href="#section-7">의식 논의에 주는 것</a></div><div>08 &nbsp;<a href="#section-8">무엇을 뜻하나</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>J++ 렌즈</span><span>J-lens</span><span>해석 가능성</span><span>전역 작업 공간</span></div></div></div><div class="article-body"><p>2026년 7월, Anthropic의 해석 가능성(interpretability) 팀은 언어 모델 중간 층의 상태를 단어로 읽어 내는 도구인 야코비안 렌즈(Jacobian lens, J-lens)를 내놓았습니다. 이 도구를 소개한 논문은 앞서 이곳에서 자세히 읽었습니다. 그 논문이 그린 그림은 인상적이었습니다. 모델 안에는 말로 꺼낼 수 있는 작은 표상(representation) 묶음이 있고, 모델은 이 묶음을 써서 보고하고, 자기 생각을 조절하고, 추론합니다. 의식 연구에서 말하는 전역 작업 공간(global workspace)과 많이 닮은 모습입니다.</p>
 <p>그런데 그 그림에는 약한 곳이 있었습니다. J-lens는 뒤쪽 절반의 층에서만 또렷하게 읽어 내고, 있어야 할 것 같은 중간 단계 상당수는 아예 잡아내지 못합니다. 10월에 Kola Ayonrinde와 Jack Lindsey가 Anthropic 펠로우 프로그램의 연구로 J++ 렌즈를 발표했습니다. 이 발표는 그 약점의 상당 부분이 모델이 아니라 도구 탓이라고 주장합니다. 이 글에서는 그 발표 글과 부록을 꼼꼼히 읽습니다. 무엇이 바뀌었는지, 얼마나 나아졌는지, 수치를 얼마나 믿을 수 있는지, 그리고 AI 의식 논의에 무엇을 더하는지 살펴봅니다.</p>
 <h2 class="article-h2" id="section-1">흐린 렌즈</h2>
 <p>먼저 J-lens가 어떻게 작동하는지 짧게 다시 짚겠습니다. 언어 모델은 글을 읽으면서 토큰(token)마다 수천 개의 숫자로 된 상태(잔차 흐름, residual stream)를 만들고, 층(layer)을 지날 때마다 그 상태를 다듬습니다. 렌즈는 이렇게 묻습니다. 중간 층의 이 상태를 어떤 방향으로 아주 조금 밀면, 이 토큰과 그 뒤 토큰들에서 모델이 마지막 층에 내놓는 예측이 어떻게 바뀔까? 이 민감도가 야코비안입니다. 많은 글과 위치에 걸쳐 이 민감도를 평균하면, 층마다 상태에 곱하는 행렬인 선형 지도(linear map)가 하나씩 생깁니다. 상태에 이 지도를 곱하고 다시 모델 자신의 출력 행렬(언임베딩, unembedding)을 곱하면, 모델이 말할 준비가 된 단어들의 순위가 나옵니다. 이 순위가 렌즈의 판독(readout) 결과입니다.</p>
@@ -75,7 +75,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
