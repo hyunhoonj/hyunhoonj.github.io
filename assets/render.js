@@ -193,7 +193,9 @@
       var name = esc((parts[0] || '').trim());
       var href = (parts[1] || '').trim();
       var a = href ? '<a href="' + esc(href) + '">' + name + '</a>' : '<span>' + name + '</span>';
-      return a + (i < arr.length - 1 ? '<span>,</span>' : '');
+      /* The comma rides inside the item it follows, so a wrapped row never
+         starts a line with one. */
+      return '<span>' + a + (i < arr.length - 1 ? ',' : '') + '</span>';
     });
     return '<footer class="colophon">' +
       '<div class="colophon-links">' + items.join('') + '</div>' +
@@ -253,9 +255,9 @@
     }
     return '<div class="split article-next">' +
         bracket(label) +
-        '<div class="meta"><span>' + title + '</span>' +
-          '<span class="dim">,</span><span class="dim">' + esc(w.kind) + '</span>' +
-          '<span class="dim">,</span><span class="dim">' + esc(w.year) + '</span>' +
+        '<div class="meta"><span>' + title + '<span class="dim">,</span></span>' +
+          '<span class="dim">' + esc(w.kind) + ',</span>' +
+          '<span class="dim">' + esc(w.year) + '</span>' +
         '</div>' +
       '</div>';
   }
@@ -312,12 +314,14 @@
       return '<article class="work"' + (b.id ? ' id="' + esc(b.id) + '"' : '') + '>' +
         plate(ctx, b.image, b.ratio) +
         '<div class="work-meta">' +
-          '<span class="work-title">' + title + '</span>' +
           /* Kind and year each follow a comma — an empty one is left out
-             with its comma, so a card can read just "title, year". */
-          [b.kind, b.year].filter(function (v) { return String(v || '').trim(); }).map(function (v) {
-            return '<span class="dim work-sep">,</span><span class="dim">' + esc(v) + '</span>';
-          }).join('') +
+             with its comma, so a card can read just "title, year". Each comma
+             rides inside the item before it, so a wrapped row never starts
+             with one. */
+          (function (vals) {
+            return '<span class="work-title">' + title + (vals.length ? '<span class="dim work-sep">,</span>' : '') + '</span>' +
+              vals.map(function (v, i) { return '<span class="dim">' + esc(v) + (i < vals.length - 1 ? ',' : '') + '</span>'; }).join('');
+          })([b.kind, b.year].filter(function (v) { return String(v || '').trim(); })) +
         '</div>' +
         '<p class="work-desc">' + band(b.desc, 'band-2') + '</p>' +
         '</article>';
@@ -499,8 +503,8 @@
 
     return '<div class="split article-head">' +
         '<div class="meta meta--dim">' +
-          '<span>' + esc(d.kind) + '</span><span>,</span>' +
-          '<span>' + esc(d.date) + '</span><span>,</span>' +
+          '<span>' + esc(d.kind) + ',</span>' +
+          '<span>' + esc(d.date) + ',</span>' +
           '<span>' + esc(d.readTime) + '</span>' +
         '</div>' +
         '<div>' +

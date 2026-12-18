@@ -183,17 +183,22 @@ something the canvas did not state:
   `.sheet`, not viewport queries, so the studio's 1200px preview keeps the wide
   layout however narrow the browser window is — and its phone preview gets the
   narrow one at real size.
-- **Where the phone sheet departs from turn 9.** Three changes, all below
-  620px. Section headings are 19px with 40px above them: turn 9's 17px with
-  15px above sat closer to the paragraph before than paragraphs sit to each
-  other. The 차례 is a `<details>` that folds to one line with the section
-  count, and the 주제 move under the references, so reading starts on the first
-  screen. The masthead, colophon, contents and 이전 / 다음 links get 44px touch
-  areas from stretched `::after` boxes, with no change to how they look. On
-  every sheet, a table wider than the column scrolls inside its own box, and
-  `.split` cells may shrink (`min-width: 0`), so one wide table can no longer
-  widen the page. On a wide sheet the contents stay open through
-  `::details-content`; a browser without it shows the toggle there too.
+- **Where the narrow sheets depart from the canvas.** Below 900px, where the
+  rail stacks above the text, the 차례 is a `<details>` that folds to one line
+  with the section count and the 주제 move under the references, so reading
+  starts on the first screen of a phone or a tablet; the masthead, colophon,
+  contents and 이전 / 다음 links get 44px touch areas from stretched `::after`
+  boxes, with no change to how they look. Below 620px, section headings are
+  19px with 40px above them (turn 9's 17px with 15px above sat closer to the
+  paragraph before than paragraphs sit to each other), and a table of five
+  columns or more holds its first column at 8em. On every sheet, a table wider
+  than the column scrolls inside its own box, and `.split` cells may shrink
+  (`min-width: 0`), so one wide table can no longer widen the page. On a wide
+  sheet the contents stay open through `::details-content`; a browser without
+  it shows the toggle there too. In meta rows, cards and the colophon each
+  comma is written inside the item it follows, so it sits against that word
+  and a wrapped row never starts a line with one. The atlas template (in the
+  atlas source) does the same with its commas and has the same touch areas.
 - **Language switch.** The canvas has a Korean and an English version of each
   page but no control to move between them (it switched through canvas chrome).
   The masthead gets a third, quieter nav item — `English` / `한국어` — pointing at
