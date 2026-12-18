@@ -75,6 +75,8 @@ a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
    keep the sheet's width; a table wider than that scrolls inside its own box. */
 .split > * { min-width: 0; }
 .label { font-size: 12px; letter-spacing: .02em; color: var(--color-neutral-600); }
+/* Each comma rides inside the item it follows (render.js), so it sits
+   against that word and a wrapped row never starts a line with one. */
 .meta { display: flex; flex-wrap: wrap; gap: 0 6px; font-size: 13px; }
 .meta .dim { color: var(--color-neutral-600); }
 .meta--dim { color: var(--color-neutral-600); }
@@ -213,7 +215,7 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
 }
 .rail-toc[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
 @supports selector(details::details-content) {
-  @container (min-width: 621px) {
+  @container (min-width: 901px) {
     .rail-toc::details-content { content-visibility: visible; display: block; }
     .rail-toc > summary { display: block; cursor: default; pointer-events: none; }
     .rail-toc > summary::after, .rail-toc .toc-count { display: none; }
@@ -303,6 +305,27 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
   .article-body { font-size: 17px; }
   .article-body > .pull { font-size: 20px; }
   .groups { gap: calc(var(--space-8) * 1.1); }
+
+  /* Once the rail stacks above the text, reading starts on the first
+     screen. The rail's blocks join the column (`display: contents`) so they
+     can be sorted around the text: the folded contents and the series above
+     it, the subjects under the references. */
+  .article-grid { row-gap: var(--space-6); }
+  .article-grid .rail { display: contents; }
+  .article-grid .article-body { order: 1; }
+  .rail-subjects { order: 2; margin-top: var(--space-4); }
+  .rail-toc > summary { min-height: 44px; margin: 0; }
+  .rail-toc[open] > summary { margin-bottom: var(--space-1); }
+
+  /* 44px is the smallest target a thumb hits reliably. The links keep their
+     look; an ::after stretched around each one takes the touch. */
+  .masthead a, .colophon-links a, .article-next a { position: relative; }
+  .masthead a::after { content: ""; position: absolute; inset: -16px -8px; }
+  .colophon-links a::after { content: ""; position: absolute; inset: -14px -4px; }
+  .article-next a::after { content: ""; position: absolute; inset: -12px 0; }
+  .rail-toc .rail-list { gap: 0; line-height: 20px; }
+  .rail-toc .rail-list > div { position: relative; padding: 12px 0; }
+  .rail-toc .rail-list a::after { content: ""; position: absolute; inset: 0; }
 }
 
 /* — turn 9: the 390px sheet ————————————————————————————— */
@@ -338,13 +361,12 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
   }
   .work { gap: 8px; }
   .work-desc { display: none; }
-  .work-meta { gap: 2px 0; }
+  .work-meta { gap: 2px 4px; }
   .work-title { flex-basis: 100%; font-size: 13px; line-height: 1.4; }
   .work-meta .dim { font-size: 12px; }
-  .work-sep { margin-right: 4px; }
   /* The title has its own line here, so the comma that followed it has nothing
-     left to separate. (:first-of-type would look at spans, not at this class.) */
-  .work-title + .work-sep { display: none; }
+     left to separate. */
+  .work-title .work-sep { display: none; }
 
   .lede { margin-top: calc(var(--space-8) * 1.4); font-size: 19px; line-height: 1.5; letter-spacing: -.008em; }
   .lede--narrow { font-size: 22px; line-height: 1.45; letter-spacing: -.01em; }
@@ -362,8 +384,7 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
   .article-head { margin-top: calc(var(--space-8) * 1.4); row-gap: var(--space-3); }
   .article-title { font-size: 24px; line-height: 1.35; letter-spacing: -.014em; }
   .article-dek { margin-top: var(--space-3); font-size: 17px; }
-  .article-grid { margin-top: calc(var(--space-8) * 1.2); row-gap: calc(var(--space-8) * 1.4); }
-  .rail { gap: var(--space-4); }
+  .article-grid { margin-top: calc(var(--space-8) * 1.2); }
   .article-body { font-size: 16px; line-height: 1.78; }
   .article-body > figure { margin: var(--space-3) 0; }
   .article-body > .pull { margin-top: var(--space-4); font-size: 19px; }
@@ -388,23 +409,9 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
   .article-next { margin-top: calc(var(--space-8) * 1.4); row-gap: var(--space-2); }
   .article-next .meta { font-size: 15px; }
 
-  /* Reading starts on the first screen. The rail's blocks join the column
-     (`display: contents`) so they can be sorted around the text: the folded
-     contents and the series above it, the subjects under the references. */
-  .article-grid { row-gap: var(--space-6); }
-  .article-grid .rail { display: contents; }
-  .article-grid .article-body { order: 1; }
-  .rail-subjects { order: 2; margin-top: var(--space-4); }
-  .rail-toc > summary { min-height: 44px; margin: 0; }
-  .rail-toc[open] > summary { margin-bottom: var(--space-1); }
+  /* A table of five columns or more (models side by side) keeps its row
+     labels readable: the first column holds 8em and the table scrolls
+     sideways in its box instead of folding each label onto three lines. */
+  .table-block .table:has(tr > :nth-child(5)) :is(th, td):first-child { min-width: 8em; }
 
-  /* 44px is the smallest target a thumb hits reliably. The links keep their
-     look; an ::after stretched around each one takes the touch. */
-  .masthead a, .colophon-links a, .article-next a { position: relative; }
-  .masthead a::after { content: ""; position: absolute; inset: -16px -8px; }
-  .colophon-links a::after { content: ""; position: absolute; inset: -14px -4px; }
-  .article-next a::after { content: ""; position: absolute; inset: -12px 0; }
-  .rail-toc .rail-list { gap: 0; line-height: 20px; }
-  .rail-toc .rail-list > div { position: relative; padding: 12px 0; }
-  .rail-toc .rail-list a::after { content: ""; position: absolute; inset: 0; }
 }
