@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-25-locating-steering.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 25편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">지식의 위치와 조종</h1><p class="article-dek">표현을 다루는 이 책의 장은 실용적인 질문 두 개로 끝납니다. 어떤 지식이나 행동은 모델의 어디에 있는가? 그리고 표현을 직접 밀어서 행동을 바꿀 수 있는가? <span class="band">거절 방향은 두 질문 모두에 답하면서, 어느 답도 아직 행동을 설명한 것은 아닌 이유도 보여 줍니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">지식의 위치 찾기</a></div><div>02 &nbsp;<a href="#section-2">어디에 있는가는 어떻게 작동하는가가 아니다</a></div><div>03 &nbsp;<a href="#section-3">표현 공학과 조종</a></div><div>04 &nbsp;<a href="#section-4">거절 벡터</a></div><div>05 &nbsp;<a href="#section-5">곧은 선을 넘어서</a></div><div>06 &nbsp;<a href="#section-6">특징을 시험하는 조종</a></div><div>07 &nbsp;<a href="#section-7">취약성과 불투명성</a></div><div>08 &nbsp;<a href="#section-8">이 장을 한눈에</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>지식의 위치 찾기</span><span>인과 추적</span><span>조종 벡터</span><span>거절 방향</span><span>취약성</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 25편</span></div></div></div><div class="article-body"><p>24편에서는 두 모델 사이에 무엇이 다른지 물었습니다. 이번 편에서는 이 책 9장의 나머지 두 질문을 다룬 9.2절과 9.3절(80–82쪽)을 읽습니다. 어떤 정보나 행동은 모델의 어디에서 가장 인과적으로 중요한가? 그리고 표현에 관해 알게 된 것을 모델의 행동을 바꾸는 데 쓸 수 있는가? 두 질문은 비슷해 보이지만, 이 책이 주로 전하려는 교훈은 둘이 어떻게 다른가에 있습니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">8</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">지식의 위치 찾기</a></div><div>02 &nbsp;<a href="#section-2">어디에 있는가는 어떻게 작동하는가가 아니다</a></div><div>03 &nbsp;<a href="#section-3">표현 공학과 조종</a></div><div>04 &nbsp;<a href="#section-4">거절 벡터</a></div><div>05 &nbsp;<a href="#section-5">곧은 선을 넘어서</a></div><div>06 &nbsp;<a href="#section-6">특징을 시험하는 조종</a></div><div>07 &nbsp;<a href="#section-7">취약성과 불투명성</a></div><div>08 &nbsp;<a href="#section-8">이 장을 한눈에</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>지식의 위치 찾기</span><span>인과 추적</span><span>조종 벡터</span><span>거절 방향</span><span>취약성</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 25편</span></div></div></div><div class="article-body"><p>24편에서는 두 모델 사이에 무엇이 다른지 물었습니다. 이번 편에서는 이 책 9장의 나머지 두 질문을 다룬 9.2절과 9.3절(80–82쪽)을 읽습니다. 어떤 정보나 행동은 모델의 어디에서 가장 인과적으로 중요한가? 그리고 표현에 관해 알게 된 것을 모델의 행동을 바꾸는 데 쓸 수 있는가? 두 질문은 비슷해 보이지만, 이 책이 주로 전하려는 교훈은 둘이 어떻게 다른가에 있습니다.</p>
 <h2 class="article-h2" id="section-1">지식의 위치 찾기</h2>
 <p>지식의 위치 찾기(knowledge localisation)는 활성값(activation)이 특정한 능력이나 행동과 인과적으로 묶여 있는 층, 구성 요소, 부분 공간을 찾는 방법입니다. 가장 잘 알려진 방법은 3편에서 만난 2022년의 인과 추적(causal tracing)입니다. 인과 추적은 먼저 입력을 망가뜨립니다. 예를 들어 어떤 사실의 주어를 이루는 단어들에 잡음을 더합니다. 그런 다음 망가뜨리지 않은 입력에서 얻은 깨끗한 활성값을 한 곳씩 되살려서, 어느 곳을 되살렸을 때 정답이 돌아오는지 봅니다. 되살렸을 때 효과가 가장 큰 곳이 그 사실을 꺼내 오는 곳입니다. 관련 연구에 따르면 MLP 층이 사실에 관한 연결을 유난히 많이 담고 있고, 키와 값을 짝지어 저장하는 곳처럼 작동합니다. 이런 연결은 뒤쪽 층 MLP 가중치의 작은 부분 공간에 들어 있을 수도 있습니다. 이런 분석들이 위치 찾기의 바탕을 마련했습니다.</p>
 <p>이 책의 실습 노트북은 에펠탑과 파리라는 고전적인 예로 GPT-2 Medium에서 인과 추적을 실행하고, 층마다 MLP와 어텐션 구성 요소가 얼마나 중요한지 비교합니다.</p>
@@ -52,7 +52,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

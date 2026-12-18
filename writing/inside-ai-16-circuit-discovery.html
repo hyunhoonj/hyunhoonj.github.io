@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-16-circuit-discovery.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 16편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">회로 찾기</h1><p class="article-dek">6편은 회로가 무엇인지 설명했습니다. 이번 편은 연구자들이 회로를 어떻게 찾는지 설명합니다. 방법은 거의 똑같은 두 입력 사이에서 활성값을 바꿔 끼우고 무엇이 달라지는지 보는 것입니다. <span class="band">활성 패칭, 경로 패칭, ACDC, 귀속 패칭과 그 뒤를 이은 방법들이 모두 이 아이디어 하나에서 나옵니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">기본 동작: 활성 패칭</a></div><div>02 &nbsp;<a href="#section-2">경로 패칭</a></div><div>03 &nbsp;<a href="#section-3">ACDC: 탐색 자동화하기</a></div><div>04 &nbsp;<a href="#section-4">귀속 패칭: 재는 대신 추정하기</a></div><div>05 &nbsp;<a href="#section-5">최적화로 찾는 회로</a></div><div>06 &nbsp;<a href="#section-6">과제 수준 회로와 질의 수준 회로</a></div><div>07 &nbsp;<a href="#section-7">방법 비교</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>활성 패칭</span><span>경로 패칭</span><span>ACDC</span><span>간선 귀속 패칭</span><span>과제 수준과 질의 수준 회로</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 16편</span></div></div></div><div class="article-body"><p>6편은 회로(circuit)를, 모델의 계산 그래프(computational graph) 가운데 특정한 행동을 수행하는 작은 부분으로 정의했습니다. 10편부터 15편까지는 그 그래프의 노드로 쓸 더 나은 단위를 마련했습니다. 회로를 다루는 부의 첫 편인 이번 편은, 그 그래프를 실제로 어떻게 찾는지 묻습니다. 이 책 7장의 첫머리와 7.1절(53–55쪽)을 다룹니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">7</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">기본 동작: 활성 패칭</a></div><div>02 &nbsp;<a href="#section-2">경로 패칭</a></div><div>03 &nbsp;<a href="#section-3">ACDC: 탐색 자동화하기</a></div><div>04 &nbsp;<a href="#section-4">귀속 패칭: 재는 대신 추정하기</a></div><div>05 &nbsp;<a href="#section-5">최적화로 찾는 회로</a></div><div>06 &nbsp;<a href="#section-6">과제 수준 회로와 질의 수준 회로</a></div><div>07 &nbsp;<a href="#section-7">방법 비교</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>활성 패칭</span><span>경로 패칭</span><span>ACDC</span><span>간선 귀속 패칭</span><span>과제 수준과 질의 수준 회로</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 16편</span></div></div></div><div class="article-body"><p>6편은 회로(circuit)를, 모델의 계산 그래프(computational graph) 가운데 특정한 행동을 수행하는 작은 부분으로 정의했습니다. 10편부터 15편까지는 그 그래프의 노드로 쓸 더 나은 단위를 마련했습니다. 회로를 다루는 부의 첫 편인 이번 편은, 그 그래프를 실제로 어떻게 찾는지 묻습니다. 이 책 7장의 첫머리와 7.1절(53–55쪽)을 다룹니다.</p>
 <p>이 책은 먼저 회로가 메커니즘을 설명하는 유일한 방법은 아니라고 짚습니다. 1990년대에 연구자들은 순환 신경망(recurrent network)의 은닉 상태(hidden state)를 적은 수의 상태로 분류했습니다. 그리고 신경망이 문장을 처리하는 과정을, 단어를 하나 읽을 때마다 한 상태에서 다른 상태로 옮겨 가는 유한 상태 기계(finite-state machine)로 설명했습니다. 하지만 회로라는 틀은 점점 더 많은 연구의 관심을 받고 있고, 아래에서 볼 방법들이 그 주된 도구입니다.</p>
 <h2 class="article-h2" id="section-1">기본 동작: 활성 패칭</h2>
 <p>이번 편의 거의 모든 방법은 활성 패칭(activation patching)이라는 실험 하나에 바탕을 둡니다. 입력 하나를 넣고 모델을 실행한 뒤, 관심 있는 행동을 재는 숫자 하나를 기록합니다. 예를 들어 모델이 정답을 얼마나 강하게 선호하는지입니다. 그다음 같은 입력으로 모델을 다시 실행하되, 이번에는 일부 구성 요소의 활성값(activation)을 다른 값으로 바꿔 넣고 그 숫자를 다시 기록합니다. 두 숫자의 차이가 곧 이 입력에서 그 구성 요소들이 얼마나 인과적으로 중요한지를 나타냅니다.</p>
@@ -51,7 +51,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

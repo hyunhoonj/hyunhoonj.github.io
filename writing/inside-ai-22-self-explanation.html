@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-22-self-explanation.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 22편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">모델에게 활성값을 설명하게 하기</h1><p class="article-dek">렌즈는 활성값이 가리키는 토큰 하나만 말해 줄 수 있습니다. 또 다른 갈래의 방법들은 언어 모델의 언어 능력을 모두 동원해 활성값을 문장으로 설명합니다. <span class="band">설명은 풍부하고 읽기 쉽지만, 어려운 것은 그 설명이 정말 활성값에서 나왔는지 아는 일입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">패치스코프</a></div><div>02 &nbsp;<a href="#section-2">패치스코프의 주된 한계</a></div><div>03 &nbsp;<a href="#section-3">LatentQA</a></div><div>04 &nbsp;<a href="#section-4">LatentQA의 두 문제</a></div><div>05 &nbsp;<a href="#section-5">노트북이 보여 주는 것</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>패치스코프</span><span>LatentQA</span><span>활성값 언어화 모델</span><span>활성 오라클</span><span>지름길</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 22편</span></div></div></div><div class="article-body"><p>21편의 렌즈들은 결과가 모두 같은 꼴로 나옵니다. 모델의 어휘에 있는 토큰 하나하나의 순위입니다. 이것만으로는 활성값(activation)에 담긴 것을 보기에 너무 좁습니다. 활성값에 담겨 있을 법한 목표, 인격, 지시 같은 것은 대개 단어 하나로 나타낼 수 없습니다. 이번 편에서는 이 책의 8.4절과 8.5절(69–72쪽)을 읽습니다. 언어 모델의 언어 능력을 모두 동원해 활성값을 설명하는 두 가지 방법입니다. 이 방법들은 9편의 특권적 접근 가설(privileged access hypothesis)과 이어집니다. 모델이 자기 내부를 설명하기에 유리한 자리에 있을 수 있다는 생각입니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">패치스코프</a></div><div>02 &nbsp;<a href="#section-2">패치스코프의 주된 한계</a></div><div>03 &nbsp;<a href="#section-3">LatentQA</a></div><div>04 &nbsp;<a href="#section-4">LatentQA의 두 문제</a></div><div>05 &nbsp;<a href="#section-5">노트북이 보여 주는 것</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>패치스코프</span><span>LatentQA</span><span>활성값 언어화 모델</span><span>활성 오라클</span><span>지름길</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 22편</span></div></div></div><div class="article-body"><p>21편의 렌즈들은 결과가 모두 같은 꼴로 나옵니다. 모델의 어휘에 있는 토큰 하나하나의 순위입니다. 이것만으로는 활성값(activation)에 담긴 것을 보기에 너무 좁습니다. 활성값에 담겨 있을 법한 목표, 인격, 지시 같은 것은 대개 단어 하나로 나타낼 수 없습니다. 이번 편에서는 이 책의 8.4절과 8.5절(69–72쪽)을 읽습니다. 언어 모델의 언어 능력을 모두 동원해 활성값을 설명하는 두 가지 방법입니다. 이 방법들은 9편의 특권적 접근 가설(privileged access hypothesis)과 이어집니다. 모델이 자기 내부를 설명하기에 유리한 자리에 있을 수 있다는 생각입니다.</p>
 <h2 class="article-h2" id="section-1">패치스코프</h2>
 <p>2024년에 나온 패치스코프(Patchscopes)는 모델 자신을 해독기(decoder)로 씁니다. 먼저 모델이 한 프롬프트, 곧 원천 프롬프트(source prompt)를 읽는 동안 어떤 층, 어떤 위치의 은닉 표현(hidden representation)을 가져옵니다. 그다음 모델에게 다른 프롬프트, 곧 점검 프롬프트(inspection prompt)를 읽게 합니다. 점검 프롬프트는 어느 한 위치에 무엇이 놓이든 모델이 그것에 관해 무언가를 말하게끔 짜여 있습니다. 그 위치의 표현을 앞에서 가져온 표현으로 바꿔 넣으면, 곧 패칭(patching)하면, 모델이 이어서 쓰는 내용에 그 표현이 담고 있던 것이 드러납니다.</p>
 <p>이 책은 예를 둘 듭니다. 원래 논문에서 가져온 첫째 예의 점검 프롬프트는 같은 것을 되풀이하는 패턴입니다. &quot;cat→cat; 135→135; hello→hello; ?&quot;. 모델은 이 패턴을 보고 화살표 앞에 온 것을 그대로 되풀이해야 한다는 것을 알아챕니다. 그래서 물음표 자리에 표현을 패칭해 넣으면, 모델이 다음에 내놓는 토큰을 보고 그 표현이 어떤 토큰을 나타내는지 알 수 있습니다. 이 책의 그림 11에 나오는 둘째 예에서는 한 문장에서 가져온 &quot;United Kingdom&quot;의 표현을 &quot;The largest city in x&quot;의 x 자리에 패칭합니다. 모델이 &quot;London&quot;으로 이어 쓴다면, 그 표현에는 &#39;영국&#39;이라는 정보가 담겨 있었고, 그 정보만으로 영국에 관한 사실을 끌어낼 수 있었다는 뜻입니다.</p>
@@ -47,7 +47,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

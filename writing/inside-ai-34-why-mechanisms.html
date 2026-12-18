@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-34-why-mechanisms.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 34편</span><span>,</span><span>2026.11</span><span>,</span><span>6분</span></div><div><h1 class="article-title">안전에 왜 메커니즘이 필요한가</h1><p class="article-dek">필터, 사용자 프로파일링, 프롬프트, 안전 학습은 모델 안을 들여다보지 않고도 이미 모델을 더 안전하게 만듭니다. 안전 응용을 다루는 이 책의 13장은 이런 블랙박스 방법들이 무엇을 하지 못하는지 묻는 데서 시작합니다. <span class="band">실패를 막을 수는 있어도, 왜 실패했는지는 말해 주지 못합니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">네 가지 블랙박스 안전장치</a></div><div>02 &nbsp;<a href="#section-2">포장지로서의 안전 학습</a></div><div>03 &nbsp;<a href="#section-3">블랙박스 방법이 하지 못하는 것</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>블랙박스 안전장치</span><span>필터링</span><span>프롬프팅</span><span>안전 학습</span><span>화이트박스 방법</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 34편</span></div></div></div><div class="article-body"><p>이번 편은 이 연재의 마지막 부를 엽니다. 이 책의 13장 「이해에서 개입으로」를 따라가는데, 이 장은 기계적(mechanistic) 해석 가능성에서 얻은 통찰을 구체적인 안전 응용으로 바꿉니다. 숨은 행동을 찾아내고, 모델을 해로운 출력에서 멀어지게 조종하고, 위험한 능력을 없애고, 안전 성질을 검증하는 일입니다. 그 방법들을 소개하기 전에 이 장은 애초에 그런 방법이 왜 필요한지 묻습니다. 이번 편이 읽는 곳은 그 질문을 다룬 13장 도입부와 13.1절(112–114쪽)입니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">3</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">네 가지 블랙박스 안전장치</a></div><div>02 &nbsp;<a href="#section-2">포장지로서의 안전 학습</a></div><div>03 &nbsp;<a href="#section-3">블랙박스 방법이 하지 못하는 것</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>블랙박스 안전장치</span><span>필터링</span><span>프롬프팅</span><span>안전 학습</span><span>화이트박스 방법</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 34편</span></div></div></div><div class="article-body"><p>이번 편은 이 연재의 마지막 부를 엽니다. 이 책의 13장 「이해에서 개입으로」를 따라가는데, 이 장은 기계적(mechanistic) 해석 가능성에서 얻은 통찰을 구체적인 안전 응용으로 바꿉니다. 숨은 행동을 찾아내고, 모델을 해로운 출력에서 멀어지게 조종하고, 위험한 능력을 없애고, 안전 성질을 검증하는 일입니다. 그 방법들을 소개하기 전에 이 장은 애초에 그런 방법이 왜 필요한지 묻습니다. 이번 편이 읽는 곳은 그 질문을 다룬 13장 도입부와 13.1절(112–114쪽)입니다.</p>
 <p>이 책은 질문의 틀을 신중하게 잡습니다. 기계적 방법은 모델의 활성값(activation)을 들여다보거나 바꾸는 화이트박스(white-box) 방법입니다. 블랙박스(black-box) 방법은 둘 다 하지 않습니다. 이 비교는 화이트박스 방법이 언제나 더 낫다고 보이려는 것이 아닙니다. 두 종류는 서로를 보완하며, 함께 쓰면 서로 도움이 될 수 있습니다.</p>
 <h2 class="article-h2" id="section-1">네 가지 블랙박스 안전장치</h2>
 <p>이 책은 블랙박스 방법을 네 계열로 설명하고, 처음부터 끝까지 한 가지 예를 씁니다. 폭탄 만드는 법을 물으면 답해 주는 모델이 있고, 우리는 그런 답을 막고 싶습니다.</p>
@@ -46,7 +46,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-12-sae-failures.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 12편</span><span>,</span><span>2026.11</span><span>,</span><span>8분</span></div><div><h1 class="article-title">SAE가 실패하는 방식</h1><p class="article-dek">희소 오토인코더는 특징을 찾는 표준 도구가 되었지만, 실패하는 방식에도 일정한 패턴이 있습니다. 이번 편은 이 책이 정리한 실패 목록을 따라갑니다. 목록에는 한 번도 켜지지 않는 특징, 서로 겹치는 특징, 서로를 삼키는 특징, 학습할 때마다 달라지는 특징이 있습니다. <span class="band">SAE가 활성값을 그럴듯하게 나누는 방법 하나를 찾았을 뿐, 모델의 진짜 분해는 찾지 못했을 수 있다는 더 깊은 걱정도 있습니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">죽은 특징</a></div><div>02 &nbsp;<a href="#section-2">중복된 특징</a></div><div>03 &nbsp;<a href="#section-3">흡수와 분할</a></div><div>04 &nbsp;<a href="#section-4">시드에 따른 불안정성</a></div><div>05 &nbsp;<a href="#section-5">이것이 진짜 특징인가</a></div><div>06 &nbsp;<a href="#section-6">단의적인 것과 인과적인 것은 다르다</a></div><div>07 &nbsp;<a href="#section-7">이 책의 여섯 가지 권고</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>죽은 특징</span><span>특징 흡수</span><span>특징 분할</span><span>시드 불안정성</span><span>식별 가능성</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 12편</span></div></div></div><div class="article-body"><p>10편과 11편은 희소 오토인코더(sparse autoencoder)가 어떻게 작동하고 어떤 SAE를 골라야 하는지 설명했습니다. 이번 편은 SAE가 어떻게 잘못되는지를 다루는 이 책의 6.5절(37–41쪽)로 넘어갑니다. 이 책은 이 문제가 왜 중요한지 분명히 말합니다. SAE는 일정한 방식으로 되풀이해 실패하고, 이 실패는 SAE를 근거로 내세운 주장을 흔듭니다. 그러니 SAE를 기계적 분석의 도구로 쓰는 사람이라면 이 실패들을 알아야 한다는 것입니다. 실패는 다섯 가지이고, 실무 규칙이 몇 가지 덧붙습니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">7</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">죽은 특징</a></div><div>02 &nbsp;<a href="#section-2">중복된 특징</a></div><div>03 &nbsp;<a href="#section-3">흡수와 분할</a></div><div>04 &nbsp;<a href="#section-4">시드에 따른 불안정성</a></div><div>05 &nbsp;<a href="#section-5">이것이 진짜 특징인가</a></div><div>06 &nbsp;<a href="#section-6">단의적인 것과 인과적인 것은 다르다</a></div><div>07 &nbsp;<a href="#section-7">이 책의 여섯 가지 권고</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>죽은 특징</span><span>특징 흡수</span><span>특징 분할</span><span>시드 불안정성</span><span>식별 가능성</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 12편</span></div></div></div><div class="article-body"><p>10편과 11편은 희소 오토인코더(sparse autoencoder)가 어떻게 작동하고 어떤 SAE를 골라야 하는지 설명했습니다. 이번 편은 SAE가 어떻게 잘못되는지를 다루는 이 책의 6.5절(37–41쪽)로 넘어갑니다. 이 책은 이 문제가 왜 중요한지 분명히 말합니다. SAE는 일정한 방식으로 되풀이해 실패하고, 이 실패는 SAE를 근거로 내세운 주장을 흔듭니다. 그러니 SAE를 기계적 분석의 도구로 쓰는 사람이라면 이 실패들을 알아야 한다는 것입니다. 실패는 다섯 가지이고, 실무 규칙이 몇 가지 덧붙습니다.</p>
 <h2 class="article-h2" id="section-1">죽은 특징</h2>
 <p>죽은 특징(dead feature)은 학습 내내 한 번도 켜지지 않거나, 아주 드물게만 켜지는 사전(dictionary)의 항목입니다. 죽은 특징은 사전의 용량을 낭비하는데, 흔하게 생깁니다. 이 책에 따르면 제대로 조정하지 않은 SAE에서는 죽은 특징이 사전의 10%에서 50%를 차지할 수 있습니다.</p>
 <p>이 책은 원인을 세 가지 듭니다. SAE의 가중치가 활성 공간(activation space) 가운데 데이터가 거의 없는 영역에서 출발하면, 그 특징은 배울 신호를 거의 받지 못합니다. 학습 초기에 희소성 벌점(sparsity penalty)이 너무 강하면, 일부 특징이 제 쓸모를 찾기도 전에 억눌립니다. 그리고 일부 특징이 흔한 패턴을 다 차지하고 나면, 나머지 특징은 보탤 것을 찾지 못해 끝내 켜지지 않을 수 있습니다.</p>
@@ -59,7 +59,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

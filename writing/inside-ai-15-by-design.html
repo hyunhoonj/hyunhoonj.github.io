@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-15-by-design.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 15편</span><span>,</span><span>2026.11</span><span>,</span><span>8분</span></div><div><h1 class="article-title">처음부터 읽기 쉽게 만든 모델</h1><p class="article-dek">지금까지 본 방법은 모두 완성된 모델을 가져와 그 엉킨 속을 풀어내려 합니다. 이와 나란히, 애초에 덜 엉킨 모델을 만들 수 있는지 묻는 연구도 있습니다. 이 책은 그런 설계를 다섯 가지 다룹니다. <span class="band">어느 것도 모델을 완전히 이해할 수 있게 해 주지는 못하지만, 모두 분석을 쉽게 만들고, 모두 대가가 따릅니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">특징의 희소성: SoLU</a></div><div>02 &nbsp;<a href="#section-2">가중치의 희소성</a></div><div>03 &nbsp;<a href="#section-3">어텐션의 희소성</a></div><div>04 &nbsp;<a href="#section-4">새로운 벽돌: MOLT</a></div><div>05 &nbsp;<a href="#section-5">새로운 벽돌: 콜모고로프–아르놀트 신경망</a></div><div>06 &nbsp;<a href="#section-6">다섯 접근을 한자리에</a></div><div>07 &nbsp;<a href="#section-7">특징 부를 마치며</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>설계로 얻는 해석 가능성</span><span>SoLU</span><span>가중치 희소성</span><span>희소 어텐션</span><span>MOLT</span><span>KAN</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 15편</span></div></div></div><div class="article-body"><p>10편부터 14편까지의 방법에는 공통된 전제가 하나 있습니다. 학습된 모델의 표현은 너무 엉켜 있어서 바로 읽을 수 없으니, 더 단순한 단위를 되찾으려면 학습이 끝난 뒤에 해석 방법을 적용해야 한다는 것입니다. 이번 편은 이 책의 6.10절(50–53쪽)을 다룹니다. 이 절은 이 전제를 뒤집는 연구 흐름을 소개합니다. 깊은 신경망을 처음부터 기계적으로 해석할 수 있게 설계할 수 있는지 묻는 연구입니다. 8편에서도 이 생각을 짧게 소개했습니다. 중첩(superposition)은 보통의 모델 구조가 허용하기 때문에 생기므로, 구조를 바꾸면 중첩을 억제할 수 있다는 생각입니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">7</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">특징의 희소성: SoLU</a></div><div>02 &nbsp;<a href="#section-2">가중치의 희소성</a></div><div>03 &nbsp;<a href="#section-3">어텐션의 희소성</a></div><div>04 &nbsp;<a href="#section-4">새로운 벽돌: MOLT</a></div><div>05 &nbsp;<a href="#section-5">새로운 벽돌: 콜모고로프–아르놀트 신경망</a></div><div>06 &nbsp;<a href="#section-6">다섯 접근을 한자리에</a></div><div>07 &nbsp;<a href="#section-7">특징 부를 마치며</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>설계로 얻는 해석 가능성</span><span>SoLU</span><span>가중치 희소성</span><span>희소 어텐션</span><span>MOLT</span><span>KAN</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 15편</span></div></div></div><div class="article-body"><p>10편부터 14편까지의 방법에는 공통된 전제가 하나 있습니다. 학습된 모델의 표현은 너무 엉켜 있어서 바로 읽을 수 없으니, 더 단순한 단위를 되찾으려면 학습이 끝난 뒤에 해석 방법을 적용해야 한다는 것입니다. 이번 편은 이 책의 6.10절(50–53쪽)을 다룹니다. 이 절은 이 전제를 뒤집는 연구 흐름을 소개합니다. 깊은 신경망을 처음부터 기계적으로 해석할 수 있게 설계할 수 있는지 묻는 연구입니다. 8편에서도 이 생각을 짧게 소개했습니다. 중첩(superposition)은 보통의 모델 구조가 허용하기 때문에 생기므로, 구조를 바꾸면 중첩을 억제할 수 있다는 생각입니다.</p>
 <p>이 책은 먼저 중요한 관점 하나를 밝힙니다. 해석 가능성은 &#39;있다, 없다&#39;로 나뉘는 성질이 아니라 정도의 문제라는 것입니다. 적어도 지금 형태로는, 이 설계들 가운데 어느 것도 모델의 계산을 완전히, 곧바로 이해할 수 있게 만들지 못합니다. 이 설계들이 하는 일은 모델을 분석하기 쉽게 만들고, 희소 오토인코더(sparse autoencoder, SAE)처럼 나중에 근사하는 방법보다 원래 계산을 더 많이 지킨 채로 분석할 수 있게 하는 것입니다.</p>
 <p>이 책은 다섯 가지 접근을 설명합니다. 세 가지는 특징(feature), 가중치, 어텐션이라는 서로 다른 수준에서 희소성(sparsity)을 강제합니다. 나머지 두 가지는 계산을 쌓아 올리는 기본 벽돌, 곧 계산의 기본 단위 자체를 바꿉니다.</p>
 <h2 class="article-h2" id="section-1">특징의 희소성: SoLU</h2>
@@ -52,7 +52,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

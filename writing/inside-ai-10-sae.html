@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-10-sae.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 10편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">희소 오토인코더</h1><p class="article-dek">모델이 뉴런 수보다 훨씬 많은 특징을 담고 있다면, 그 특징들을 어떻게 다시 꺼낼까요? 가장 잘 알려진 답은 1990년대 신경과학에서 빌려 온 아이디어입니다. <span class="band">활성값 하나하나를, 아주 큰 사전에서 고른 재료 몇 가지를 섞은 것으로 다시 쓰는 것입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">신경과학에서 온 아이디어</a></div><div>02 &nbsp;<a href="#section-2">희소 코딩 문제</a></div><div>03 &nbsp;<a href="#section-3">희소 오토인코더의 작동 방식</a></div><div>04 &nbsp;<a href="#section-4">기술적인 세부 두 가지</a></div><div>05 &nbsp;<a href="#section-5">왜 통할 것이라 기대하는가</a></div><div>06 &nbsp;<a href="#section-6">벡터에서 개념으로</a></div><div>07 &nbsp;<a href="#section-7">학습과 평가</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>희소 코딩</span><span>딕셔너리 학습</span><span>희소 오토인코더</span><span>재구성</span><span>L1 벌점</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 10편</span></div></div></div><div class="article-body"><p>8편은 수수께끼 하나를 남겼습니다. 모델이 정말로 여러 특징(feature)에게 공간을 나눠 쓰게 해서 차원 수보다 훨씬 많은 특징을 담는다면, 특징을 뉴런에서 바로 읽어 낼 수는 없습니다. 어떻게든 특징들을 서로 떼어 내야 합니다. 이번 편부터 &#39;특징 찾기&#39;를 다루는 부가 시작됩니다. 이 책 6장의 첫머리와 6.1절, 6.2절(31–34쪽)을 따라, 오래된 문제인 희소 코딩(sparse coding)과, 희소 코딩을 이 분야의 주력 도구로 만든 희소 오토인코더(sparse autoencoder, SAE)를 살펴봅니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">7</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">신경과학에서 온 아이디어</a></div><div>02 &nbsp;<a href="#section-2">희소 코딩 문제</a></div><div>03 &nbsp;<a href="#section-3">희소 오토인코더의 작동 방식</a></div><div>04 &nbsp;<a href="#section-4">기술적인 세부 두 가지</a></div><div>05 &nbsp;<a href="#section-5">왜 통할 것이라 기대하는가</a></div><div>06 &nbsp;<a href="#section-6">벡터에서 개념으로</a></div><div>07 &nbsp;<a href="#section-7">학습과 평가</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>희소 코딩</span><span>딕셔너리 학습</span><span>희소 오토인코더</span><span>재구성</span><span>L1 벌점</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 10편</span></div></div></div><div class="article-body"><p>8편은 수수께끼 하나를 남겼습니다. 모델이 정말로 여러 특징(feature)에게 공간을 나눠 쓰게 해서 차원 수보다 훨씬 많은 특징을 담는다면, 특징을 뉴런에서 바로 읽어 낼 수는 없습니다. 어떻게든 특징들을 서로 떼어 내야 합니다. 이번 편부터 &#39;특징 찾기&#39;를 다루는 부가 시작됩니다. 이 책 6장의 첫머리와 6.1절, 6.2절(31–34쪽)을 따라, 오래된 문제인 희소 코딩(sparse coding)과, 희소 코딩을 이 분야의 주력 도구로 만든 희소 오토인코더(sparse autoencoder, SAE)를 살펴봅니다.</p>
 <h2 class="article-h2" id="section-1">신경과학에서 온 아이디어</h2>
 <p>이 문제는 언어 모델보다 역사가 깁니다. 1961년 신경과학자 호러스 발로(Horace Barlow)는 뇌가 희소한 신호로 정보를 표현한다고 제안했고, 이후 수십 년 동안 다른 연구자들이 이 생각을 발전시켰습니다. 어느 순간에든 켜져 있는 단위는 쓸 수 있는 많은 단위 가운데 몇 개뿐이고, 켜진 단위는 저마다 특정한 무언가를 나타낸다는 생각입니다. 1996년 브루노 올스하우젠(Bruno Olshausen)과 데이비드 필드(David Field)는 이 생각의 한 형태를 자연 이미지로 시험했습니다. 컴퓨터에게 기본 이미지 조각을 한 벌 찾게 했는데, 조건은 사진의 어느 작은 부분이든 그 조각 몇 개만으로 다시 만들 수 있어야 한다는 것이었습니다. 컴퓨터가 찾아낸 조각들은 일차 시각 피질(primary visual cortex)의 세포가 반응하는 모양, 곧 수용장(receptive field)과 놀라울 만큼 닮아 있었습니다. 일차 시각 피질은 눈에서 온 신호를 대뇌 피질(cerebral cortex) 가운데 가장 먼저 받는 곳입니다. 찾아낸 조각들은 작은 윤곽선과 막대 모양이었고, 저마다 일정한 방향으로 놓여 있었습니다.</p>
 <p>같은 시기에 신호 처리 분야의 연구자들도, 큰 모음에서 고른 기본 신호 몇 개의 합으로 신호를 나타내는 방법과 더 나은 모음을 학습하는 방법을 연구하고 있었습니다. 이런 연구가 모여 희소 딕셔너리 학습(sparse dictionary learning)이라는 문제를 정의했습니다. 희소 오토인코더는 신경망의 활성값(activation)을 신호로 삼아 이 문제를 푸는 현대적인 방법입니다.</p>
@@ -52,7 +52,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

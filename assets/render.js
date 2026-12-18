@@ -271,7 +271,7 @@
 
   /* The rail names the series and the part, and points at the full list. */
   function seriesRail(s) {
-    return '<div><div class="rail-title">[' + esc(s.label) + ']</div>' +
+    return '<div class="rail-series"><div class="rail-title">[' + esc(s.label) + ']</div>' +
       '<div class="rail-list rail-list--dim"><a href="#series">' + esc(s.title) + '</a>' +
       (s.partLabel ? '<span>' + esc(s.partLabel) + '</span>' : '') + '</div></div>';
   }
@@ -512,8 +512,13 @@
         '<div class="rail">' +
           /* An article with no section headings has no contents to list, and a
              bare [차례] over nothing reads as something missing. */
-          (toc.length ? '<div><div class="rail-title">[' + esc(d.tocLabel) + ']</div>' + numbered(toc, '', function (i) { return '#' + sectionId(i); }) + '</div>' : '') +
-          '<div><div class="rail-title">[' + esc(d.subjectsLabel) + ']</div>' +
+          /* The contents are a <details>: on a phone they fold to one line, so
+             the reading starts on the first screen; on a wide sheet site.css
+             holds them open. The count says how much is folded away. */
+          (toc.length ? '<details class="rail-toc"><summary class="rail-title">[' + esc(d.tocLabel) + ']' +
+            '<span class="toc-count">' + toc.length + '</span></summary>' +
+            numbered(toc, '', function (i) { return '#' + sectionId(i); }) + '</details>' : '') +
+          '<div class="rail-subjects"><div class="rail-title">[' + esc(d.subjectsLabel) + ']</div>' +
             '<div class="rail-list rail-list--dim">' +
               lines(d.subjects).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') +
             '</div>' +

@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-04-transformer.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 4편</span><span>,</span><span>2026.11</span><span>,</span><span>12분</span></div><div><h1 class="article-title">트랜스포머는 어떻게 계산하는가</h1><p class="article-dek">모델의 속을 읽으려면, 먼저 그 안에 무엇이 있는지 떠올릴 수 있어야 합니다. 이번 편은 오늘날 언어 모델의 바탕인 트랜스포머를 열어 보고, 아이디어 하나 덕분에 이 구조가 유난히 연구하기 쉽다는 것을 설명합니다. <span class="band">모든 구성 요소가 공용 흐름 하나(잔차 스트림)에서 정보를 읽고, 자기 결과를 그 흐름에 더한다는 아이디어입니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">왜 트랜스포머인가</a></div><div>02 &nbsp;<a href="#section-2">텍스트에서 벡터로, 다시 텍스트로 (배경 설명)</a></div><div>03 &nbsp;<a href="#section-3">잔차 스트림</a></div><div>04 &nbsp;<a href="#section-4">두 종류의 일</a></div><div>05 &nbsp;<a href="#section-5">어텐션: 다른 단어를 돌아보기</a></div><div>06 &nbsp;<a href="#section-6">헤드 하나가 하는 일, 네 단계</a></div><div>07 &nbsp;<a href="#section-7">어텐션 패턴과 여러 헤드</a></div><div>08 &nbsp;<a href="#section-8">MLP: 그 자리에서 생각하기</a></div><div>09 &nbsp;<a href="#section-9">오늘날의 변형들</a></div><div>10 &nbsp;<a href="#section-10">이 구조가 연재의 나머지에서 중요한 이유</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>트랜스포머</span><span>잔차 스트림</span><span>어텐션</span><span>MLP</span><span>뉴런</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 4편</span></div></div></div><div class="article-body"><p>이 연재의 나머지 부분은 언어 모델 안의 뉴런, 특징(feature), 어텐션 헤드, 회로(circuit)를 이야기합니다. 이런 말은 그 대상이 어디에 있는지 떠올릴 수 있어야 비로소 의미가 생깁니다. 이번 편은 그 바탕을 마련합니다. 이 책의 4.4절(23–25쪽)을 따라가는데, 이 절은 짧고 수식으로 쓰여 있습니다. 여기서는 수식을 말로 풀고, 이 책이 당연하게 여기는 배경 설명을 곳곳에 덧붙입니다. 책에 없는 배경을 덧붙일 때는 그렇다고 밝힙니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">10</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">왜 트랜스포머인가</a></div><div>02 &nbsp;<a href="#section-2">텍스트에서 벡터로, 다시 텍스트로 (배경 설명)</a></div><div>03 &nbsp;<a href="#section-3">잔차 스트림</a></div><div>04 &nbsp;<a href="#section-4">두 종류의 일</a></div><div>05 &nbsp;<a href="#section-5">어텐션: 다른 단어를 돌아보기</a></div><div>06 &nbsp;<a href="#section-6">헤드 하나가 하는 일, 네 단계</a></div><div>07 &nbsp;<a href="#section-7">어텐션 패턴과 여러 헤드</a></div><div>08 &nbsp;<a href="#section-8">MLP: 그 자리에서 생각하기</a></div><div>09 &nbsp;<a href="#section-9">오늘날의 변형들</a></div><div>10 &nbsp;<a href="#section-10">이 구조가 연재의 나머지에서 중요한 이유</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>트랜스포머</span><span>잔차 스트림</span><span>어텐션</span><span>MLP</span><span>뉴런</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 4편</span></div></div></div><div class="article-body"><p>이 연재의 나머지 부분은 언어 모델 안의 뉴런, 특징(feature), 어텐션 헤드, 회로(circuit)를 이야기합니다. 이런 말은 그 대상이 어디에 있는지 떠올릴 수 있어야 비로소 의미가 생깁니다. 이번 편은 그 바탕을 마련합니다. 이 책의 4.4절(23–25쪽)을 따라가는데, 이 절은 짧고 수식으로 쓰여 있습니다. 여기서는 수식을 말로 풀고, 이 책이 당연하게 여기는 배경 설명을 곳곳에 덧붙입니다. 책에 없는 배경을 덧붙일 때는 그렇다고 밝힙니다.</p>
 <h2 class="article-h2" id="section-1">왜 트랜스포머인가</h2>
 <p>2017년에 처음 나온 트랜스포머(transformer)는 ChatGPT나 Claude 같은 오늘날 AI 어시스턴트의 바탕이 되는 구조이고, 그래서 기계적 해석 가능성(mechanistic interpretability)의 주된 연구 대상입니다. 이 책은 트랜스포머를 생각보다 연구하기 쉽게 만드는 두 가지 성질을 짚습니다. 서로 분리된 모듈로 이루어져 있다는 것, 그리고 그 안에서 정보가 덧셈으로 차곡차곡 쌓이며 전달된다는 것입니다. 모델이 텍스트 한 조각으로 무엇을 하는지 따라가 보면 두 성질 모두 분명해집니다.</p>
 <h2 class="article-h2" id="section-2">텍스트에서 벡터로, 다시 텍스트로 (배경 설명)</h2>
@@ -71,7 +71,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

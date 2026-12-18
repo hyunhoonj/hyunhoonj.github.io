@@ -13,15 +13,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=327b5a1d">
-  <link rel="stylesheet" href="../assets/site.css?v=327b5a1d">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=17c57856">
+  <link rel="stylesheet" href="../assets/site.css?v=17c57856">
 </head>
 <body>
 <div class="sheet">
 <div class="page">
 <header class="masthead"><div><a class="masthead-name" href="../index.html">Hyunhoon Jung <span class="slash">/</span> 정현훈</a></div><nav class="masthead-nav"><a href="../information.html">소개</a><a href="../contact.html">연락</a><a class="lang-switch" lang="en" hreflang="en" href="../en/writing/inside-ai-35-erasure-editing.html">English</a></nav></header>
 <div class="split article-head"><div class="meta meta--dim"><span>안에서 보는 AI · 35편</span><span>,</span><span>2026.11</span><span>,</span><span>7분</span></div><div><h1 class="article-title">개념 지우기와 지식 고치기</h1><p class="article-dek">두 화이트박스 도구는 가중치를 바꿔서 모델이 아는 것을 바꿉니다. 개념 지우기는 한 개념과 묶인 모든 것을 없앱니다. 지식 고치기는 모델에 저장된 연관 하나를 고쳐 씁니다. 이 책은 PISCES와 ROME을 단계별로 따라갑니다. <span class="band">이런 도구가 정밀해질수록 공격자에게도 그만큼 쓸모 있어집니다.</span></p></div></div>
-<div class="split article-grid"><div class="rail"><div><div class="rail-title">[차례]</div><div class="rail-list"><div>01 &nbsp;<a href="#section-1">보통의 언러닝으로는 부족한 이유</a></div><div>02 &nbsp;<a href="#section-2">PISCES: 가중치 안에서 개념 지우기</a></div><div>03 &nbsp;<a href="#section-3">지식 하나 고치기</a></div><div>04 &nbsp;<a href="#section-4">양날의 칼</a></div><div>05 &nbsp;<a href="#section-5">노트북이 하는 일</a></div></div></div><div><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>개념 지우기</span><span>PISCES</span><span>지식 고치기</span><span>ROME</span><span>이중 용도</span></div></div><div><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 35편</span></div></div></div><div class="article-body"><p>34편은 안전에 왜 메커니즘이 필요한지 물었습니다. 이번 편은 이 책이 내놓는 첫 화이트박스(white-box) 도구들을 다루며, 읽을 곳은 13.2절(114–116쪽)입니다. 두 도구 모두 기계적(mechanistic) 해석으로 얻은 통찰을 이용해 모델의 행동을 바꾸지만, 겨냥하는 대상이 다릅니다. 개념 지우기(concept erasure)는 어떤 개념과 묶인 표현을 억누르거나 없애려 합니다. 지식 고치기(knowledge editing)는 모델의 가중치에 저장된 특정한 사실이나 연관을 바꿔서, 원하는 다른 것으로 대신합니다.</p>
+<div class="split article-grid"><div class="rail"><details class="rail-toc"><summary class="rail-title">[차례]<span class="toc-count">5</span></summary><div class="rail-list"><div>01 &nbsp;<a href="#section-1">보통의 언러닝으로는 부족한 이유</a></div><div>02 &nbsp;<a href="#section-2">PISCES: 가중치 안에서 개념 지우기</a></div><div>03 &nbsp;<a href="#section-3">지식 하나 고치기</a></div><div>04 &nbsp;<a href="#section-4">양날의 칼</a></div><div>05 &nbsp;<a href="#section-5">노트북이 하는 일</a></div></div></details><div class="rail-subjects"><div class="rail-title">[주제]</div><div class="rail-list rail-list--dim"><span>개념 지우기</span><span>PISCES</span><span>지식 고치기</span><span>ROME</span><span>이중 용도</span></div></div><div class="rail-series"><div class="rail-title">[연재]</div><div class="rail-list rail-list--dim"><a href="#series">안에서 보는 AI</a><span>38편 중 35편</span></div></div></div><div class="article-body"><p>34편은 안전에 왜 메커니즘이 필요한지 물었습니다. 이번 편은 이 책이 내놓는 첫 화이트박스(white-box) 도구들을 다루며, 읽을 곳은 13.2절(114–116쪽)입니다. 두 도구 모두 기계적(mechanistic) 해석으로 얻은 통찰을 이용해 모델의 행동을 바꾸지만, 겨냥하는 대상이 다릅니다. 개념 지우기(concept erasure)는 어떤 개념과 묶인 표현을 억누르거나 없애려 합니다. 지식 고치기(knowledge editing)는 모델의 가중치에 저장된 특정한 사실이나 연관을 바꿔서, 원하는 다른 것으로 대신합니다.</p>
 <h2 class="article-h2" id="section-1">보통의 언러닝으로는 부족한 이유</h2>
 <p>부정적인 예시로 미세 조정하거나 어떤 개념과 관련된 뉴런을 잘라 내는 것처럼, 모델이 무언가를 잊게 하는 보통의 방법, 곧 보통의 언러닝(unlearning)은 깨지기 쉬운 경우가 많습니다. 이런 방법은 개념이나 능력이 겉으로 나타나는 것을 억누를 뿐 없애지는 못하므로, 나중에 조건이 맞으면 다시 학습되거나 되살아날 수 있습니다. 2024년의 한 연구는 아예 제목이 「Large Language Models Relearn Removed Concepts」(대규모 언어 모델은 지운 개념을 다시 배운다)였습니다. 34편에서 본 안전 &#39;포장지&#39;와 같은 문제입니다.</p>
 <h2 class="article-h2" id="section-2">PISCES: 가중치 안에서 개념 지우기</h2>
@@ -49,7 +49,7 @@
 <footer class="colophon"><div class="colophon-links"><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a><span>,</span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=327b5a1d"></script>
+<script src="../assets/site.js?v=17c57856"></script>
 <script data-goatcounter="https://hyunhoonj.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
