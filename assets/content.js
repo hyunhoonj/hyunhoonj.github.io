@@ -802,7 +802,7 @@
     },
     "info": {
       "ko": {
-        "statement": "정현훈은 사람과 AI, 혹은 로봇의 상호작용을 깊이 있게 연구하고 개발하고자 하는 사람입니다.\n\n네이버와 현대자동차에서 대화형 에이전트의 상호작용을 설계하고 개발했으며, 현재는 KAIST(한국과학기술원)에서 인간과 AI의 더 깊은 측면을 탐구하고 있습니다.",
+        "statement": "정현훈은 사람과 AI, 혹은 로봇의 상호작용을 깊이 있게 연구하고 개발하고자 하는 사람입니다.\n\n네이버와 현대자동차에서 대화형 에이전트의 상호작용을 설계하고 개발했습니다.\n\n현재는 KAIST(한국과학기술원)⁠에서 인간과 AI의 더 깊은 측면을 탐구하고 있습니다.",
         "groups": [
           {
             "label": "경력",
@@ -823,7 +823,7 @@
         ]
       },
       "en": {
-        "statement": "Hyunhoon Jung seeks to research and develop, in depth, the interaction between people and AI, or robots.\n\nAfter designing and developing interactions for conversational agents at Naver and Hyundai Motor Company, Hyunhoon is now exploring the deeper aspects of humans and AI at KAIST.",
+        "statement": "Hyunhoon Jung seeks to research and develop, in depth, the interaction between people and AI, or robots.\n\nAt Naver and Hyundai Motor Company, Hyunhoon designed and developed interactions for conversational agents.\n\nNow at KAIST, Hyunhoon is exploring the deeper aspects of humans and AI.",
         "groups": [
           {
             "label": "Experience",
