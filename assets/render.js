@@ -580,7 +580,7 @@
   /* Visit counts with GoatCounter (cookie-free; the Information page says so).
      Set by atlas-source/tools/site_analytics.js; an empty code leaves the
      counter out. GoatCounter's script does not count visits from localhost. */
-  var GOATCOUNTER = 'hyunhoonj';
+  var GOATCOUNTER = '';
 
   /* The full document, for build.js. `version` stamps the asset links: GitHub
      Pages serves them with a ten-minute cache, so without it a deploy can land
