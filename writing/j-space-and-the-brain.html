@@ -13,8 +13,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&amp;family=Noto+Serif+KR:wght@300;400;600&amp;display=swap">
-  <link rel="stylesheet" href="../assets/broadsheet.css?v=07db7047">
-  <link rel="stylesheet" href="../assets/site.css?v=07db7047">
+  <link rel="stylesheet" href="../assets/broadsheet.css?v=e5cf443c">
+  <link rel="stylesheet" href="../assets/site.css?v=e5cf443c">
 </head>
 <body>
 <div class="sheet">
@@ -31,7 +31,7 @@
 <p>프랑스어 팟캐스트 《Les Pieds sur Terre》를 들은 사람은 3명입니다. 한 사람이 약 30시간씩 들었습니다. 연구진은 이들의 뇌 활동을 기능적 자기공명영상(functional MRI, fMRI)으로 기록한 Cephalonauts One 자료를 썼습니다. 언어 모델 Qwen3.6-27B에는 방송 내용을 글로 옮겨 읽혔습니다.</p>
 <p>연구진은 모델이 단어를 하나씩 읽을 때마다 전체 64개 층 가운데 44층부터 48층까지의 활성값을 살폈습니다. 각 층에서 J-lens로 찾은 방향을 25개씩 골라 조합하고, 이 조합으로 나타낼 수 있는 부분을 원래 활성값에서 뺐습니다. 빼고 남은 부분을 나머지 성분(residual)이라고 합니다. 문맥이 바뀌어도 줄곧 비슷하게 나타나는 토큰의 몫은 나머지 성분으로 옮겨 이야기 내용에 따라 달라지는 부분을 J-space에 남겼습니다.</p>
 <p>뇌 영상과 모델의 활동을 견주기 위해 연구진은 서로 다른 방송 회차에서 짧은 구간을 하나씩 골랐습니다. 먼저 대뇌피질의 작은 영역 안에서 두 구간의 활동 패턴이 얼마나 닮았는지 구했습니다. 모델에서도 같은 두 구간을 짝지어 J-space끼리, 나머지 성분끼리 얼마나 닮았는지 따로 구했습니다. 뇌의 혈류가 신경 활동보다 늦게 변하는 점도 계산에 반영했습니다.</p>
-<figure><div class="frame" style="aspect-ratio:640/338"><img src="../images/oj-fig1-ko.png" alt="뇌 영상과 언어 모델에서 같은 두 구간을 따로 비교한 뒤 J-space를 더할 때의 예측력 변화를 살피는 도식"></div><figcaption>도판 1 — 서로 다른 이야기의 두 대목을 짝지어 뇌와 모델에서 각각 유사도를 구하는 과정을 그린 개념도입니다.</figcaption></figure>
+<figure><div class="frame" style="aspect-ratio:640/330"><img src="../images/oj-fig1-b-ko.png" alt="뇌 영상과 언어 모델에서 같은 두 구간을 따로 비교한 뒤 J-space를 더할 때의 예측력 변화를 살피는 도식"></div><figcaption>도판 1 — 서로 다른 이야기의 두 대목을 짝지어 뇌와 모델에서 각각 유사도를 구하는 과정을 그린 개념도입니다.</figcaption></figure>
 <aside class="gloss"><p class="gloss-label">쉬운 풀이</p><p>서로 다른 두 대목에서 비슷한 목소리가 들릴 수도 있고, 전혀 다른 목소리로 비슷한 이야기를 할 수도 있습니다. 대목을 바꿔 가며 이런 짝을 많이 모으면 어느 뇌 영역에서 목소리가 비슷할 때 활동 패턴이 닮고, 어느 영역에서 이야기 내용이 비슷할 때 닮는지 살필 수 있습니다. 이렇게 유사도를 견주는 방법을 표상 유사도 분석(representational similarity analysis, RSA)이라고 합니다.</p></aside>
 <p>연구진은 소리의 크기와 높낮이, 화자의 목소리, 말의 빠르기와 쉼, 단어의 형태와 뜻, 품사와 문장 구조도 각각 비교했습니다. 특징마다 유사도에 가중치를 하나씩 주고 합쳐서 뇌 활동의 유사도를 예측했습니다. 자료를 4묶음으로 나누고 한 묶음씩 번갈아 남겨 두었다가 가중치를 정할 때 쓰지 않은 자료로 예측이 얼마나 잘 맞는지 확인했습니다.</p>
 <p>여기서 J-space만의 몫을 어떻게 알 수 있을까요? 연구진은 모든 특징을 넣고 예측한 경우와 J-space만 빼고 가중치를 다시 구해 예측한 경우를 견주었습니다. 예측한 유사도와 실제로 측정한 유사도 사이의 상관계수가 얼마나 늘었는지가 J-space의 고유 기여분입니다.</p>
@@ -44,14 +44,14 @@
 <h2 class="article-h2" id="section-4">눈으로 읽어도 같은 곳일까</h2>
 <p>영어 자료에서는 같은 사람 9명이 《The Moth》에서 가져온 자전적 이야기 11편을 듣기도 하고 읽기도 했습니다. 듣기와 읽기에 각각 137분이 걸렸습니다. 읽을 때는 녹음에서 낱말이 들리는 시점에 맞춰 화면에 한 단어씩 띄웠습니다. 연구진은 읽기 분석에서 소리의 특징 대신 화면의 밝기나 글자 모양 같은 시각 특징을 넣었습니다.</p>
 <p>J-space를 더해 늘어난 예측력은 들을 때 상한의 2.5%, 읽을 때 1.5%였습니다. 두 조건에서 증가분이 큰 곳은 모이랑과 두정내고랑(intraparietal sulcus), 쐐기앞소엽과 위이마이랑으로 비슷했습니다.</p>
-<figure><div class="frame" style="aspect-ratio:640/283"><img src="../images/oj-fig2-ko.png" alt="듣기와 읽기 지도 사이의 상관계수는 감각 특징 0.12, 나머지 성분 0.86, J-space 0.94"></div><figcaption>도판 2 — 듣기와 읽기에서 각 특징이 예측에 기여한 정도를 피질 지도에 표시하고, 두 지도가 얼마나 닮았는지 비교했습니다. 논문 결과 절의 집단 지도 수치로 그렸습니다.</figcaption></figure>
+<figure><div class="frame" style="aspect-ratio:640/246"><img src="../images/oj-fig2-b-ko.png" alt="듣기와 읽기 지도 사이의 상관계수는 감각 특징 0.12, 나머지 성분 0.86, J-space 0.94"></div><figcaption>도판 2 — 듣기와 읽기에서 각 특징이 예측에 기여한 정도를 피질 지도에 표시하고, 두 지도가 얼마나 닮았는지 비교했습니다. 논문 결과 절의 집단 지도 수치로 그렸습니다.</figcaption></figure>
 <p>감각 특징으로 뇌 활동을 가장 잘 예측할 수 있는 곳은 청각피질에서 시각피질(visual cortex)로 옮겨갔습니다. 듣기와 읽기에서 이들 감각 특징의 기여분을 피질 위에 표시한 두 지도 사이의 상관계수는 0.12였습니다. 반면 J-space의 기여분을 그린 두 지도 사이의 상관계수는 결과 절에서 0.94, 논의 절에서 0.93으로 보고했습니다. 같은 사람의 듣기 지도와 읽기 지도를 한 쌍씩 비교했을 때 상관계수의 중앙값은 0.82였습니다.</p>
 <p>뜻밖에도 초기 시각피질에서는 이야기를 귀로 들을 때만, 청각피질에서는 눈으로 읽을 때만 J-space의 기여분이 통계적으로 유의했습니다. 저자들은 이야기를 듣거나 읽으며 의식한 내용이 여러 감각 영역으로도 되돌아간다는 전역 신경 작업 공간 이론의 예측과 이 결과가 맞아떨어진다고 봅니다.</p>
 <h2 class="article-h2" id="section-5">다음 단어와 문단의 주제</h2>
 <p>연구진은 2021년부터 2026년까지 나온 8개 계열의 언어 모델 24개에 같은 방법을 적용했습니다. 프랑스어 방송을 읽는 초기 모델 GPT-fr에서 J-lens로 읽어 낸 말은 바로 다음에 나올 단어와 뜻이 비슷하거나 어미만 달랐습니다. Qwen3.6-27B에서는 문장이나 문단 전체의 주제를 가리키는 말이 여러 단어에 걸쳐 이어지기도 했습니다.</p>
 <div class="table-block"><table class="table"><thead><tr><th>모델</th><th>다음 단어</th><th>주변 문맥</th></tr></thead><tbody><tr><td>GPT-fr</td><td>9.5%</td><td>0.06%</td></tr><tr><td>Qwen3.6-27B</td><td>4.9%</td><td>14%</td></tr></tbody></table><div class="table-cap">J-lens로 읽은 말과 이야기의 내용이 우연히 일치할 때보다 얼마나 더 자주 맞았는지 나타냅니다. 연구진은 다른 회차의 같은 위치에 있는 말과 비교해 우연히 일치할 수준을 구했습니다.</div></div>
 <p>그렇다면 전문 지식이 풍부한 모델일수록 J-space로 뇌 활동을 더 잘 예측했을까요? 연구진은 J-lens가 제대로 작동하지 않은 XGLM 1.7B 모델을 제외한 23개 모델에서 이 관계를 살폈습니다. 전문 지식은 여러 분야의 객관식 시험인 MMLU로, J-lens의 성능은 문제를 풀 때 거치는 중간 개념을 얼마나 잘 찾아내는지로 평가했습니다.</p>
-<figure><div class="frame" style="aspect-ratio:640/320"><img src="../images/oj-fig3-ko.png" alt="각 모델의 나머지 성분을 쓰면 전문 지식 −0.24, J-lens −0.28, 같은 나머지 성분을 쓰면 각각 0.93, 0.83"></div><figcaption>도판 3 — 나머지 성분을 각 모델에서 가져온 경우와 Qwen3.6-27B에서만 가져온 경우입니다. 가로축은 J-space를 더했을 때의 예측력 증가분과 각 평가 점수 사이의 스피어만 순위 상관계수입니다.</figcaption></figure>
+<figure><div class="frame" style="aspect-ratio:640/256"><img src="../images/oj-fig3-b-ko.png" alt="각 모델의 나머지 성분을 쓰면 전문 지식 −0.24, J-lens −0.28, 같은 나머지 성분을 쓰면 각각 0.93, 0.83"></div><figcaption>도판 3 — 나머지 성분을 각 모델에서 가져온 경우와 Qwen3.6-27B에서만 가져온 경우입니다. 가로축은 J-space를 더했을 때의 예측력 증가분과 각 평가 점수 사이의 스피어만 순위 상관계수입니다.</figcaption></figure>
 <p>각 모델에서 나머지 성분을 먼저 넣고 J-space를 더했을 때 얻는 이득은 두 평가 점수가 높아져도 함께 커지지 않았습니다. 이때는 모델을 바꾸면 J-space도 나머지 성분도 함께 바뀝니다.</p>
 <p>이번에는 모든 모델에 Qwen3.6-27B의 나머지 성분을 똑같이 넣고 J-space만 바꿨습니다. 그러자 전문 지식 점수가 높은 모델일수록 J-space를 더했을 때 얻는 이득이 컸습니다. 두 순위 사이의 상관계수는 0.93이었습니다. J-lens 평가 점수와의 순위 상관은 0.83, 모델 크기와의 순위 상관은 0.69였습니다. 저자들은 초기 모델도 이미 문법 문제를 잘 풀었지만, 사람의 뇌 활동을 예측하는 데 특히 도움이 되는 내용은 최근 모델이 더 폭넓은 지식을 갖추면서 J-space에 자리 잡았다고 해석합니다.</p>
 <h2 class="article-h2" id="section-6">그 순간 한 사람이 무슨 생각을 했는가</h2>
@@ -62,6 +62,6 @@
 <footer class="colophon"><div class="colophon-links"><span><a href="https://scholar.google.com/citations?user=0ROak0YAAAAJ&amp;hl=en">Google Scholar</a>,</span><span><a href="mailto:hyunhoon.j@gmail.com">hyunhoon.j@gmail.com</a></span></div><span class="colophon-copy">© 2026 정현훈. 무단 전재·재배포 금지.</span></footer>
 </div>
 </div>
-<script src="../assets/site.js?v=07db7047"></script>
+<script src="../assets/site.js?v=e5cf443c"></script>
 </body>
 </html>
