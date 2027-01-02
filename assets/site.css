@@ -195,6 +195,13 @@ figcaption { margin-top: 10px; font-size: 12px; color: var(--color-neutral-600);
   display: flex; flex-direction: column; gap: var(--space-6);
   position: sticky; top: var(--space-6);
 }
+/* Keep the end of a long sticky contents list reachable on short screens. */
+@container (min-width: 901px) {
+  .article-grid .rail {
+    max-height: calc(100dvh - 2 * var(--space-6));
+    overflow-y: auto;
+  }
+}
 .rail-title { font-size: 12px; color: var(--color-neutral-600); margin-bottom: 6px; }
 .rail-list { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; }
 .rail-list--dim { color: var(--color-neutral-700); }
