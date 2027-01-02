@@ -36,6 +36,19 @@
         "cols": "3",
         "blocks": [
           {
+            "id": "j-space-and-the-brain",
+            "slug": "j-space-and-the-brain",
+            "title": "Orhan et al.의 J-space 연구 — 같은 이야기를 들을 때와 읽을 때, 어느 뇌 영역의 활동을 예측할 수 있을까",
+            "kind": "",
+            "year": "2027",
+            "desc": "==같은 이야기를 귀로 듣든 눈으로 읽든, 언어 모델의 J-space를 분석에 더했을 때 예측력이 높아진 뇌 영역은 비슷했습니다.== Orhan et al.의 논문을 정리합니다.",
+            "ratio": "1/1",
+            "image": {
+              "src": "images/oj-card.jpg",
+              "alt": "굽이치는 먹빛 획 아래로 옅은 회색 번짐이 같은 흐름을 그리고, 두 자취 사이에 붉은빛이 배어 있음"
+            }
+          },
+          {
             "id": "brain-function-growth-charts",
             "slug": "brain-function-growth-charts",
             "title": "Yin et al.의 0~6세 뇌 기능 성장 도표: 스캔 1,091건으로 그린 뇌 네트워크 발달 곡선",
@@ -432,6 +445,19 @@
         "statement": "==To understand people deeply and AI deeply,\n— so the two connect naturally.==",
         "cols": "3",
         "blocks": [
+          {
+            "id": "j-space-and-the-brain",
+            "slug": "j-space-and-the-brain",
+            "title": "Orhan et al. on J-space and the Brain During Listening and Reading",
+            "kind": "",
+            "year": "2027",
+            "desc": "==Whether people heard a story or read it, J-space improved predictions in much the same parts of the brain.== A summary of Orhan et al.",
+            "ratio": "1/1",
+            "image": {
+              "src": "images/oj-card.jpg",
+              "alt": "A pale gray wash echoes a dark undulating brushstroke, with a blush of red between them."
+            }
+          },
           {
             "id": "brain-function-growth-charts",
             "slug": "brain-function-growth-charts",
@@ -7662,10 +7688,10 @@
           },
           "nextLabel": "다음 글",
           "next": {
-            "title": "AI 의식 연구 지도",
-            "kind": "읽기 지도",
-            "year": "2026",
-            "id": "ai-consciousness-atlas"
+            "title": "Orhan et al.의 J-space 연구 — 같은 이야기를 들을 때와 읽을 때, 어느 뇌 영역의 활동을 예측할 수 있을까",
+            "kind": "논문 읽기",
+            "year": "2027",
+            "id": "j-space-and-the-brain"
           },
           "figures": [
             {
@@ -7722,10 +7748,10 @@
           },
           "nextLabel": "Next",
           "next": {
-            "title": "AI Consciousness Atlas",
-            "kind": "Reading map",
-            "year": "2026",
-            "id": "ai-consciousness-atlas"
+            "title": "Orhan et al. on J-space and the Brain During Listening and Reading",
+            "kind": "Close reading",
+            "year": "2027",
+            "id": "j-space-and-the-brain"
           },
           "figures": [
             {
@@ -7759,6 +7785,104 @@
               "ratio": "722/585"
             }
           ]
+        }
+      },
+      {
+        "ko": {
+          "slug": "j-space-and-the-brain",
+          "title": "Orhan et al.의 J-space 연구 — 같은 이야기를 들을 때와 읽을 때, 어느 뇌 영역의 활동을 예측할 수 있을까",
+          "dek": "Orhan et al.은 사람들이 듣거나 읽은 이야기를 언어 모델에도 읽혔습니다. ==모델이 말로 꺼낼 수 있는 내용을 분석에 더하자, 듣기와 읽기에서 비슷한 뇌 영역의 활동을 더 정확히 예측할 수 있었습니다.== 저자들이 이 결과를 사람의 의식과 어떻게 연결하는지 살펴봅니다.",
+          "kind": "논문 읽기",
+          "date": "2027.01",
+          "readTime": "9분",
+          "body": "이야기를 듣는 사람에게 단어가 나올 때마다 “지금 무슨 생각을 하세요?”라고 물을 수는 없습니다. 그때마다 이야기의 흐름이 끊기기 때문입니다. Pierre Orhan과 동료들은 이야기를 끝까지 들려주면서도 그 순간 어떤 내용이 사람의 의식에 들어왔을지 짐작할 방법을 찾았습니다. 같은 이야기를 읽는 언어 모델에서 실마리를 구했습니다.\n\n이 글은 Orhan et al.의 사전 공개 논문을 요약한 것입니다. 주장과 해석은 저자들의 것입니다. ‘쉬운 풀이’는 이해를 돕기 위해 덧붙인 설명으로 원문에는 없습니다. 도판은 논문에 나온 방법과 수치를 바탕으로 새로 그렸습니다.\n\n## 모델이 말로 꺼낼 수 있는 내용\n\n가령 언어 모델이 여러 단계를 거쳐 문제를 풀고 답만 내놓았다고 합시다. 중간에 얻은 결과를 답에 쓰지 않았어도, 따로 물으면 모델이 그 결과를 말할 수 있습니다. Gurnee et al.은 모델 안에서 이렇게 물으면 말로 꺼낼 수 있는 내용을 찾아내는 도구를 만들었습니다. 이 사이트의 [「AI의 전역 작업 공간 이론」](j-lens-global-workspace)에서 다룬 J-lens입니다.\n\nJ-lens는 모델 안의 활동을 조금 바꾸면 어떤 단어나 단어 조각이 출력되기 쉬워지는지 여러 문맥에 걸쳐 추정합니다. 이 방법으로 가려낸 표상들이 차지하는 공간을 J-space라고 부릅니다. 앞선 연구에서는 모델이 과제를 바꿔 가며 이곳의 내용을 유연하게 활용했고, 이 부분을 건드리면 여러 단계에 걸친 추론에 특히 어려움을 겪었습니다.\n\n저자들은 이런 성질이 사람의 전역 신경 작업 공간(global neuronal workspace, GNW)과 닮았다고 봅니다. 이 이론에 따르면 어떤 내용이 의식에 들어오면 멀리 떨어진 뇌 영역들도 그 정보를 받아 각자 하는 일에 쓸 수 있습니다. 그렇다면 모델이 말로 꺼낼 수 있는 내용과 관련이 깊은 뇌 영역은 어디일까요? 저자들은 멀리까지 신호를 보내는 신경세포가 많은 전전두피질(prefrontal cortex)과 두정피질(parietal cortex)에서 특히 뚜렷한 관계를 예상했습니다.\n\n## 서로 다른 두 대목을 짝지어 보기\n\n프랑스어 팟캐스트 《Les Pieds sur Terre》를 들은 사람은 3명입니다. 한 사람이 약 30시간씩 들었습니다. 연구진은 이들의 뇌 활동을 기능적 자기공명영상(functional MRI, fMRI)으로 기록한 Cephalonauts One 자료를 썼습니다. 언어 모델 Qwen3.6-27B에는 방송 내용을 글로 옮겨 읽혔습니다.\n\n연구진은 모델이 단어를 하나씩 읽을 때마다 전체 64개 층 가운데 44층부터 48층까지의 활성값을 살폈습니다. 각 층에서 J-lens로 찾은 방향을 25개씩 골라 조합하고, 이 조합으로 나타낼 수 있는 부분을 원래 활성값에서 뺐습니다. 빼고 남은 부분을 나머지 성분(residual)이라고 합니다. 문맥이 바뀌어도 줄곧 비슷하게 나타나는 토큰의 몫은 나머지 성분으로 옮겨 이야기 내용에 따라 달라지는 부분을 J-space에 남겼습니다.\n\n뇌 영상과 모델의 활동을 견주기 위해 연구진은 서로 다른 방송 회차에서 짧은 구간을 하나씩 골랐습니다. 먼저 대뇌피질의 작은 영역 안에서 두 구간의 활동 패턴이 얼마나 닮았는지 구했습니다. 모델에서도 같은 두 구간을 짝지어 J-space끼리, 나머지 성분끼리 얼마나 닮았는지 따로 구했습니다. 뇌의 혈류가 신경 활동보다 늦게 변하는 점도 계산에 반영했습니다.\n\n[도판 1]\n\n[풀이]\n서로 다른 두 대목에서 비슷한 목소리가 들릴 수도 있고, 전혀 다른 목소리로 비슷한 이야기를 할 수도 있습니다. 대목을 바꿔 가며 이런 짝을 많이 모으면 어느 뇌 영역에서 목소리가 비슷할 때 활동 패턴이 닮고, 어느 영역에서 이야기 내용이 비슷할 때 닮는지 살필 수 있습니다. 이렇게 유사도를 견주는 방법을 표상 유사도 분석(representational similarity analysis, RSA)이라고 합니다.\n\n연구진은 소리의 크기와 높낮이, 화자의 목소리, 말의 빠르기와 쉼, 단어의 형태와 뜻, 품사와 문장 구조도 각각 비교했습니다. 특징마다 유사도에 가중치를 하나씩 주고 합쳐서 뇌 활동의 유사도를 예측했습니다. 자료를 4묶음으로 나누고 한 묶음씩 번갈아 남겨 두었다가 가중치를 정할 때 쓰지 않은 자료로 예측이 얼마나 잘 맞는지 확인했습니다.\n\n여기서 J-space만의 몫을 어떻게 알 수 있을까요? 연구진은 모든 특징을 넣고 예측한 경우와 J-space만 빼고 가중치를 다시 구해 예측한 경우를 견주었습니다. 예측한 유사도와 실제로 측정한 유사도 사이의 상관계수가 얼마나 늘었는지가 J-space의 고유 기여분입니다.\n\n## 목소리에서 이야기의 줄거리까지\n\n청각피질(auditory cortex) 부근에서는 소리와 목소리, 말의 빠르기만 알아도 뇌 활동의 유사도를 상당 부분 예측할 수 있었습니다. 왼쪽 측두엽과 전두엽의 언어 영역에서는 단어의 뜻과 문장 구조가 더 도움이 됐습니다. 이런 특징을 모두 고려한 뒤에도 언어 모델의 활성값을 더하자 예측력이 높아졌습니다.\n\n[풀이]\n같은 팟캐스트를 들은 사람들의 뇌 영상도 완전히 일치하지는 않습니다. 연구진은 참여자들 사이에서 뇌 활동의 유사도 패턴이 얼마나 일치하는지로 예측 상한(noise ceiling)을 추정했습니다. 아래의 백분율은 예측을 얼마나 더 잘하게 됐는지, 곧 상관계수의 증가분을 이 상한에 견준 값입니다.\n\n프랑스어 자료에서 언어 모델을 더해 얻은 증가분은 평균적으로 예측 상한의 14%였습니다. 이 가운데 상한의 9.3%만큼은 J-space로도 나머지 성분으로도 예측할 수 있었습니다. ==나머지 성분까지 이미 고려한 뒤 J-space를 더해서 얻은 증가분은 평균 2.9%였습니다.== 쐐기앞소엽(precuneus)에서는 최대 6.0%에 이르렀습니다. 다른 회차의 모델 활동을 대신 짝지어 본 23가지 경우보다 실제 짝을 썼을 때 증가분이 컸습니다(p = 0.042).\n\n이런 차이가 크게 나타난 곳은 쐐기앞소엽과 모이랑(angular gyrus), 위이마이랑(superior frontal gyrus), 해마곁피질(parahippocampal cortex)이었습니다. 시상(thalamus)과 해마(hippocampus), 소뇌(cerebellum)에서도 더 작은 차이가 있었습니다. 감각 영역에서 언어 영역을 거쳐 여러 정보를 한데 모으는 연합피질(association cortex)로 갈수록 J-space의 몫이 점차 커졌습니다.\n\n혹시 J-space의 내용이 천천히 변해 뇌 영상의 느린 변화와 우연히 맞아떨어졌을까요? 연구진이 신호와 특징에서 일정한 주파수 대역만 남기자 J-space의 기여분은 줄었지만, 어느 영역에서 그 몫이 큰지는 거의 그대로였습니다. 절과 문장, 문단의 경계를 따로 고려해도 분포는 거의 달라지지 않았습니다. 모델의 층을 바꿔 가며 살피자 처음 몇 층과 맨 끝 층들에서는 J-space가 예측에 도움이 되지 않았습니다.\n\n## 눈으로 읽어도 같은 곳일까\n\n영어 자료에서는 같은 사람 9명이 《The Moth》에서 가져온 자전적 이야기 11편을 듣기도 하고 읽기도 했습니다. 듣기와 읽기에 각각 137분이 걸렸습니다. 읽을 때는 녹음에서 낱말이 들리는 시점에 맞춰 화면에 한 단어씩 띄웠습니다. 연구진은 읽기 분석에서 소리의 특징 대신 화면의 밝기나 글자 모양 같은 시각 특징을 넣었습니다.\n\nJ-space를 더해 늘어난 예측력은 들을 때 상한의 2.5%, 읽을 때 1.5%였습니다. 두 조건에서 증가분이 큰 곳은 모이랑과 두정내고랑(intraparietal sulcus), 쐐기앞소엽과 위이마이랑으로 비슷했습니다.\n\n[도판 2]\n\n감각 특징으로 뇌 활동을 가장 잘 예측할 수 있는 곳은 청각피질에서 시각피질(visual cortex)로 옮겨갔습니다. 듣기와 읽기에서 이들 감각 특징의 기여분을 피질 위에 표시한 두 지도 사이의 상관계수는 0.12였습니다. 반면 J-space의 기여분을 그린 두 지도 사이의 상관계수는 결과 절에서 0.94, 논의 절에서 0.93으로 보고했습니다. 같은 사람의 듣기 지도와 읽기 지도를 한 쌍씩 비교했을 때 상관계수의 중앙값은 0.82였습니다.\n\n뜻밖에도 초기 시각피질에서는 이야기를 귀로 들을 때만, 청각피질에서는 눈으로 읽을 때만 J-space의 기여분이 통계적으로 유의했습니다. 저자들은 이야기를 듣거나 읽으며 의식한 내용이 여러 감각 영역으로도 되돌아간다는 전역 신경 작업 공간 이론의 예측과 이 결과가 맞아떨어진다고 봅니다.\n\n## 다음 단어와 문단의 주제\n\n연구진은 2021년부터 2026년까지 나온 8개 계열의 언어 모델 24개에 같은 방법을 적용했습니다. 프랑스어 방송을 읽는 초기 모델 GPT-fr에서 J-lens로 읽어 낸 말은 바로 다음에 나올 단어와 뜻이 비슷하거나 어미만 달랐습니다. Qwen3.6-27B에서는 문장이나 문단 전체의 주제를 가리키는 말이 여러 단어에 걸쳐 이어지기도 했습니다.\n\n[표: J-lens로 읽은 말과 이야기의 내용이 우연히 일치할 때보다 얼마나 더 자주 맞았는지 나타냅니다. 연구진은 다른 회차의 같은 위치에 있는 말과 비교해 우연히 일치할 수준을 구했습니다.]\n모델 | 다음 단어 | 주변 문맥\nGPT-fr | 9.5% | 0.06%\nQwen3.6-27B | 4.9% | 14%\n\n그렇다면 전문 지식이 풍부한 모델일수록 J-space로 뇌 활동을 더 잘 예측했을까요? 연구진은 J-lens가 제대로 작동하지 않은 XGLM 1.7B 모델을 제외한 23개 모델에서 이 관계를 살폈습니다. 전문 지식은 여러 분야의 객관식 시험인 MMLU로, J-lens의 성능은 문제를 풀 때 거치는 중간 개념을 얼마나 잘 찾아내는지로 평가했습니다.\n\n[도판 3]\n\n각 모델에서 나머지 성분을 먼저 넣고 J-space를 더했을 때 얻는 이득은 두 평가 점수가 높아져도 함께 커지지 않았습니다. 이때는 모델을 바꾸면 J-space도 나머지 성분도 함께 바뀝니다.\n\n이번에는 모든 모델에 Qwen3.6-27B의 나머지 성분을 똑같이 넣고 J-space만 바꿨습니다. 그러자 전문 지식 점수가 높은 모델일수록 J-space를 더했을 때 얻는 이득이 컸습니다. 두 순위 사이의 상관계수는 0.93이었습니다. J-lens 평가 점수와의 순위 상관은 0.83, 모델 크기와의 순위 상관은 0.69였습니다. 저자들은 초기 모델도 이미 문법 문제를 잘 풀었지만, 사람의 뇌 활동을 예측하는 데 특히 도움이 되는 내용은 최근 모델이 더 폭넓은 지식을 갖추면서 J-space에 자리 잡았다고 해석합니다.\n\n## 그 순간 한 사람이 무슨 생각을 했는가\n\n저자들은 J-space와 관련이 깊은 뇌 영역들이 사람이 자극을 의식했을 때와 의식하지 못했을 때를 비교한 선행 연구에서 보고한 영역들과 닮았다고 말합니다. 이 결과는 전역 신경 작업 공간 이론과 잘 맞지만, 고차 사고 이론(higher-order thought theory)이나 통합 정보 이론(integrated information theory)으로도 설명할 여지가 있다고 덧붙입니다.\n\n처음 질문으로 돌아가면, J-space가 사람의 의식에 들어온 내용을 잘 근사한다는 가정 아래서도 이 방법으로 짐작할 수 있는 것은 여러 사람이 평균적으로 떠올렸을 법한 내용입니다. 같은 이야기를 들으면서도 사람마다 관심을 기울이는 대목이 다르고, 누군가는 잠시 딴생각에 잠길 수도 있습니다. 그런 순간에는 모델의 추정이 빗나갑니다. 분석은 상관관계에 머물며, 토큰을 단위로 삼는 선형 근사로는 생각의 복잡한 문장 구조를 충분히 담기 어렵다고 저자들은 밝힙니다.\n\n그렇다면 언어 모델 자체에 의식이 있을까요? 저자들이 주목하는 차이는 신호가 돌아오는 길입니다. 전역 신경 작업 공간 이론에서는 감각 영역에서 출발한 신호가 연합 영역을 거쳐 다시 감각 영역으로 돌아오고, 멀리 떨어진 영역들이 신호를 주고받으면서 활동이 스스로 이어집니다. 이번에 살핀 트랜스포머에서는 뒤쪽 층의 J-space가 이어지는 단어를 처리하는 데 영향을 주어도 앞쪽 층으로 신호를 돌려보낼 수는 없습니다. 입력이 멎으면 J-space의 활동도 멎습니다. 저자들은 언어 모델의 의식을 논할 때 이런 차이가 여전히 중요하다고 봅니다.",
+          "figures": [
+            {
+              "src": "images/oj-fig1-ko.png",
+              "ratio": "640/338",
+              "caption": "도판 1 — 서로 다른 이야기의 두 대목을 짝지어 뇌와 모델에서 각각 유사도를 구하는 과정을 그린 개념도입니다.",
+              "alt": "뇌 영상과 언어 모델에서 같은 두 구간을 따로 비교한 뒤 J-space를 더할 때의 예측력 변화를 살피는 도식"
+            },
+            {
+              "src": "images/oj-fig2-ko.png",
+              "ratio": "640/283",
+              "caption": "도판 2 — 듣기와 읽기에서 각 특징이 예측에 기여한 정도를 피질 지도에 표시하고, 두 지도가 얼마나 닮았는지 비교했습니다. 논문 결과 절의 집단 지도 수치로 그렸습니다.",
+              "alt": "듣기와 읽기 지도 사이의 상관계수는 감각 특징 0.12, 나머지 성분 0.86, J-space 0.94"
+            },
+            {
+              "src": "images/oj-fig3-ko.png",
+              "ratio": "640/320",
+              "caption": "도판 3 — 나머지 성분을 각 모델에서 가져온 경우와 Qwen3.6-27B에서만 가져온 경우입니다. 가로축은 J-space를 더했을 때의 예측력 증가분과 각 평가 점수 사이의 스피어만 순위 상관계수입니다.",
+              "alt": "각 모델의 나머지 성분을 쓰면 전문 지식 −0.24, J-lens −0.28, 같은 나머지 성분을 쓰면 각각 0.93, 0.83"
+            }
+          ],
+          "subjects": "J-space\n전역 신경 작업 공간\n언어 모델\n뇌 영상\n의식",
+          "refs": "Pierre Orhan, Laurent Bonnasse-Gahot, Lina Jeantin, Alexis Thual, Bertrand Thirion, Laurent Cohen, Lionel Naccache & Stanislas Dehaene. Assessing consciousness during text processing: Neural correlates of the J-space in large language models. arXiv:2612.38943v1 (2026). https://arxiv.org/abs/2612.38943v1",
+          "next": {
+            "title": "AI 의식 연구 지도",
+            "kind": "읽기 지도",
+            "year": "2026",
+            "id": "ai-consciousness-atlas"
+          },
+          "prev": {
+            "id": "brain-function-growth-charts",
+            "title": "Yin et al.의 0~6세 뇌 기능 성장 도표: 스캔 1,091건으로 그린 뇌 네트워크 발달 곡선",
+            "kind": "논문 읽기",
+            "year": "2026"
+          },
+          "tocLabel": "차례",
+          "subjectsLabel": "주제",
+          "refsLabel": "참고 문헌",
+          "prevLabel": "이전 글",
+          "nextLabel": "다음 글"
+        },
+        "en": {
+          "slug": "j-space-and-the-brain",
+          "title": "Orhan et al. on J-space and the Brain During Listening and Reading",
+          "dek": "Orhan and colleagues gave a language model the stories people heard or read in a scanner. ==Information the model could put into words improved predictions in much the same brain regions for listening and reading.== What could that tell us about conscious experience?",
+          "kind": "Close reading",
+          "date": "2027.01",
+          "readTime": "7 min",
+          "body": "What was on your mind just then? Asking listeners that question after every word would keep interrupting the very story they were trying to follow. Pierre Orhan and colleagues wanted a way to estimate what might reach awareness while the story continued. They turned to a language model reading a transcript.\n\nThis article summarizes their preprint. The interpretations are the authors’ own. The boxes marked “In plain terms” are additions to the summary. The illustrations draw on the methods and values reported in the paper.\n\n## What a model could put into words\n\nA model might give only the final answer to a problem and still be able to name an intermediate result if asked. Gurnee and colleagues devised a way to find representations that a model could draw on for such a report. Their tool, the J-lens, is the subject of an earlier article here, [Global Workspace Theory in AI](j-lens-global-workspace).\n\nThe lens estimates, across many contexts, how a small change inside the model would favor a particular word or word fragment at the output. The authors call the space of reportable representations it picks out J-space. Earlier experiments found that models could use its contents across tasks. Interventions there were particularly disruptive to flexible reasoning over several steps.\n\nOrhan and colleagues see a resemblance to the global neuronal workspace (GNW) proposed for humans. On this account, when something reaches awareness, even distant brain regions gain access to it for their own purposes. The authors reasoned that the closest correspondence with J-space should occur in parts of prefrontal and parietal cortex rich in neurons that can send signals over long distances.\n\n## Pairing moments from different stories\n\nIn the Cephalonauts One study, 3 French speakers each spent roughly 30 hours listening to the radio series Les Pieds sur Terre while researchers recorded their brain activity with functional MRI. Orhan and colleagues gave Qwen3.6-27B the transcripts.\n\nFor each word, the team examined layers 44 through 48 of the model’s 64 layers. At each layer they combined 25 directions identified with the lens to approximate the activity. Subtracting this approximation left a remainder, the residual. Some tokens kept turning up with much the same weight regardless of the story. The team reassigned their contribution to the residual to focus J-space on what changed with the content.\n\nThe unit of comparison was a pair of brief passages drawn from different episodes. In a small patch of cortex, how closely did the pattern of activity during one passage resemble the pattern during the other? The team computed a corresponding similarity for J-space and another for the residual. They allowed for the lag between neural activity and the blood flow response that fMRI picks up.\n\n[Fig. 1]\n\n[Plain]\nTwo speakers might sound alike even as they tell quite different stories. Two very different voices might describe much the same event. With enough pairs, one can ask where in the brain activity patterns match when the voices sound alike, and where they match when the content is similar. This way of comparing patterns is called representational similarity analysis, or RSA.\n\nThe team also compared pitch, loudness, voice quality, pace, pauses, word forms, meanings, parts of speech and grammatical structure. Each set of features got one weight in a model that combined the similarities to predict the brain measurements. The researchers divided the recordings into 4 parts, taking turns to set one aside for testing.\n\nTo isolate the contribution of J-space, they fitted the model again without it, letting the weights on all remaining features adjust. The score was the correlation between measured and predicted similarities in the test data. How much higher was that score with J-space included?\n\n## From the sound of a voice to the gist of a story\n\nSound, voice and speech rate already went a long way toward predicting similarities around auditory cortex. Word meaning and grammar helped in the language regions of the left temporal and frontal lobes. Even after accounting for these features, the researchers gained ground by adding the language model.\n\n[Plain]\nPeople listening to the same episodes yield somewhat different scans. The team used the agreement between listeners’ similarity patterns to estimate how high a correlation a prediction could achieve. They called that estimate the noise ceiling. The percentages below express gains in correlation relative to that ceiling.\n\nIn the French recordings, adding the language model improved the correlation by 14% of the ceiling on average. A gain worth 9.3% of the ceiling could be obtained from either J-space or the residual. ==With the residual already included, J-space still added an average of 2.9% of the ceiling.== The gain peaked at 6.0% in the precuneus. Correctly paired recordings and transcripts beat all 23 ways of shifting the model features to a different recording (p = 0.042).\n\nThe gain stood out in the precuneus, angular and superior frontal gyri, and parahippocampal cortex. Smaller gains appeared in the thalamus, hippocampus and cerebellum. The authors describe a gradual increase in the contribution of J-space as they moved from sensory areas through language regions into association cortex.\n\nCould the slow pace of change in J-space simply match slow fluctuations in the scans? Restricting the signals and the predictors to a narrower frequency band reduced the gain but left its spatial distribution nearly intact. Accounting for clause, sentence and paragraph boundaries also made little difference to the map. When the team tested layers individually, J-space had no predictive value at the shallow or very late stages.\n\n## What carries over to the printed word?\n\nIn an English-language study, 9 participants each heard and read 11 personal stories from The Moth. Each presentation lasted 137 minutes in total. A word appeared on screen just when the speaker had said it in the recording. For the reading sessions the team replaced acoustic predictors with visual ones, including changes in brightness and the shapes of letters.\n\nThe gain from adding J-space came to 2.5% of the ceiling for listening and 1.5% for reading. The largest gains in both came in much the same places, including the angular gyrus, intraparietal sulcus, precuneus and superior frontal gyrus.\n\n[Fig. 2]\n\nThe strongest sensory predictions moved from auditory to visual cortex. The two maps for sensory features correlated at 0.12. For J-space, the Results give a group map correlation of 0.94 and the Discussion gives 0.93. Pairing each listener’s map with that same person’s reading map yielded a median correlation of 0.82.\n\nOne finding ran across the senses. In early visual cortex the contribution of J-space reached significance only during listening. In auditory cortex it did so only during reading. The authors see this as consistent with the GNW proposal that information reaching awareness travels back to a wide range of sensory processors.\n\n## The next word or the topic of the paragraph?\n\nThe team compared 24 models in 8 families released from 2021 to 2026. As GPT-fr processed a French broadcast, the lens often picked out a synonym or an inflected form of the upcoming word. In Qwen3.6-27B, the lens could follow a topic running through the sentence or paragraph for several words at a time.\n\n[Table: How often the words picked out by the lens matched the story above chance. Matching against the corresponding position in a different episode supplied the chance estimate.]\nModel | Next word | Context\nGPT-fr | 9.5% | 0.06%\nQwen3.6-27B | 4.9% | 14%\n\nDid models with more subject knowledge make better predictions of brain activity through J-space? The team had a usable lens for 23 models, excluding XGLM 1.7B. They measured knowledge with the multiple-choice benchmark MMLU and evaluated each lens on how well it recovered intermediate concepts in a solution.\n\n[Fig. 3]\n\nWhen the team added each model’s J-space to its own residual, the gain did not rise with either test score. In this comparison, both the residual and J-space changed from model to model.\n\nThe authors then held the residual fixed, using the one from Qwen3.6-27B throughout. Now the higher a model scored on MMLU, the more its J-space tended to add. The rank correlation was 0.93 for MMLU, 0.83 for lens performance and 0.69 for model size. Early models already did well on grammar tests. The authors suggest that the contents of J-space most useful for predicting brain activity came with the broader knowledge of later models.\n\n## What was one listener thinking?\n\nThe authors see anatomical parallels with earlier experiments comparing responses to stimuli that people consciously perceived or missed. Although the pattern fits the GNW account, they allow that higher-order thought theory and integrated information theory might also accommodate it.\n\nEven if J-space is a good proxy for what reaches awareness, the method may at best capture what people tend to think about on average. Listeners take an interest in different details. Someone’s mind may wander altogether, breaking the link with the story. The authors stress that the findings are correlational and that a linear approximation built from tokens may miss much of the structure of human thought.\n\nDoes the resemblance imply that language models themselves are conscious? The authors point to the return path a signal takes in the brain. In the GNW account, distant regions keep activity going by exchanging signals, including signals that travel back to the sensory areas where processing began. In the transformers studied here, J-space in later layers can shape how subsequent words are processed, but it has no route back to earlier layers. When input stops, activity in J-space also stops. The authors regard these differences as central to the question of machine consciousness.",
+          "figures": [
+            {
+              "src": "images/oj-fig1-en.png",
+              "ratio": "640/338",
+              "caption": "Fig. 1 — A schematic of the comparisons made for each pair of passages in the recordings and in the model.",
+              "alt": "Two paths compare passages in cortical activity and in model features before testing the gain from J-space."
+            },
+            {
+              "src": "images/oj-fig2-en.png",
+              "ratio": "640/283",
+              "caption": "Fig. 2 — Each value compares a map of contributions during listening with the corresponding map during reading. Values are for group maps in the Results.",
+              "alt": "Map correlations for sensory features 0.12, residual 0.86 and J-space 0.94."
+            },
+            {
+              "src": "images/oj-fig3-en.png",
+              "ratio": "640/320",
+              "caption": "Fig. 3 — Spearman correlations between gains from adding J-space and test scores, using either each model’s residual or the residual from Qwen3.6-27B throughout.",
+              "alt": "With own residuals, MMLU −0.24 and J-lens −0.28. With a common residual, MMLU 0.93 and J-lens 0.83."
+            }
+          ],
+          "subjects": "J-space\nGlobal neuronal workspace\nLanguage models\nfMRI\nConsciousness",
+          "refs": "Pierre Orhan, Laurent Bonnasse-Gahot, Lina Jeantin, Alexis Thual, Bertrand Thirion, Laurent Cohen, Lionel Naccache & Stanislas Dehaene. Assessing consciousness during text processing: Neural correlates of the J-space in large language models. arXiv:2612.38943v1 (2026). https://arxiv.org/abs/2612.38943v1",
+          "next": {
+            "title": "AI Consciousness Atlas",
+            "kind": "Reading map",
+            "year": "2026",
+            "id": "ai-consciousness-atlas"
+          },
+          "prev": {
+            "id": "brain-function-growth-charts",
+            "title": "Yin et al. on Brain Function from Birth to Six: Growth Charts of Brain Networks from 1,091 Scans",
+            "kind": "Close reading",
+            "year": "2026"
+          },
+          "tocLabel": "Contents",
+          "subjectsLabel": "Subjects",
+          "refsLabel": "References",
+          "prevLabel": "Previous",
+          "nextLabel": "Next"
         }
       }
     ]
